@@ -846,6 +846,95 @@ input:focus, select:focus, textarea:focus {
   text-align: left;
   margin-bottom: 4px;
 }
+
+/* Pre-order notice card */
+.preorder-card {
+  background: var(--surface);
+  border: 1px solid rgba(194, 148, 67, 0.38);
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(79, 50, 54, 0.04);
+}
+.preorder-head {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.preorder-lead {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #FAF5EE;
+  border-radius: 12px;
+  padding: 12px 13px;
+  margin-bottom: 10px;
+}
+.preorder-lead p {
+  margin: 0 0 8px;
+}
+.preorder-lead p:last-child {
+  margin-bottom: 0;
+}
+.preorder-warn {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5E402C;
+  background: #F9EED7;
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+}
+.preorder-subhead {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.preorder-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.preorder-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: #FCF9F5;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 11px;
+}
+.preorder-step-num {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.preorder-note {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-sub);
+  margin-top: 2px;
+}
 .meter-extra { color: var(--accent); font-weight: 700; }
 
 /* Selected summary chip */
@@ -1533,6 +1622,41 @@ input:focus, select:focus, textarea:focus {
       <a class="phil-link" href="https://www.instagram.com/p/DbnLvS2PgOy/" target="_blank" rel="noopener">아르 브랜드 철학 전체 읽기 ↗</a>
     </div>
   </section>
+
+  <!-- 주문서 작성 전 안내 -->
+  <section class="preorder-card" aria-label="주문서 작성 전 읽어주세요">
+    <h2 class="preorder-head">☑️ 주문서 작성 전 읽어주세요!</h2>
+    <div class="preorder-lead">
+      <p>케이크는 맞춤형 주문제작이라<br>원하는 모든 <strong>“요청사항”</strong>과 <strong>“취향”</strong>을<br>정확하게 반영한 케이크를 제작하기 위해<br>주문서를 제출하는 형태로 예약 접수를 운영하고 있어요.</p>
+      <p>원하는 내용을 최대한 <strong>“정확”</strong>하게 <strong>“기입”</strong>해 주셔야<br>마음에 꼭 드는 케이크를 받으실 수 있어요 ☺️</p>
+    </div>
+    <div class="preorder-warn">
+      주문서를 보고 케이크를 제작하기 때문에,<br>
+      제출 후 카톡으로 내용을 수정하시면 <strong>변경사항이 누락될 수 있어 반영이 어려워요.</strong><br>
+      사전에 충분히 고민하신 뒤 작성해 주세요!
+      <span class="preorder-note">(변경 사항이 생기면 주문서를 수정하거나 다시 작성해 보내주세요.)</span>
+    </div>
+    <div class="preorder-subhead">[고객님을 위한 1:1 맞춤 주문 서비스]</div>
+    <ol class="preorder-steps">
+      <li>
+        <span class="preorder-step-num">1</span>
+        <span>아래 주문서를 작성해 <strong>[주문서 확인] → 복사 후 카카오톡으로 전송</strong>해 주세요.</span>
+      </li>
+      <li>
+        <span class="preorder-step-num">2</span>
+        <span>전송 후 톡방에 <strong>“제출자명”</strong>을 꼭 남겨주세요.<span class="preorder-note">대기자가 많아 연락을 남겨주셔야 확인이 가능합니다 :)</span></span>
+      </li>
+      <li>
+        <span class="preorder-step-num">3</span>
+        <span><strong>22시 이전</strong> 주문서 확인 후 최종 금액과 입금 안내를 드려요.<span class="preorder-note">늦은 시간 연락을 원하지 않으시면 말씀해 주세요. 오전에 회신 드릴게요!</span></span>
+      </li>
+      <li>
+        <span class="preorder-step-num">4</span>
+        <span>입금 확인 후 <strong>예약 확정 안내사항</strong>을 전달드려요.</span>
+      </li>
+    </ol>
+  </section>
+
   <!-- 1. 디자인 선택 -->
   <section class="section">
     <div class="sec-head">
