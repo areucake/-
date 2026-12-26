@@ -789,6 +789,63 @@ input:focus, select:focus, textarea:focus {
   justify-content: space-between;
   font-variant-numeric: tabular-nums;
 }
+.letter-area {
+  min-height: 76px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  resize: vertical;
+  font-family: inherit;
+}
+.letter-align-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+.letter-align-label {
+  font-size: 12px;
+  color: var(--ink-sub);
+  margin-right: 2px;
+}
+.letter-align-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink-sub);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 30px;
+}
+.letter-align-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.letter-preview-box {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(116, 85, 110, 0.35);
+  background: #FCF9F5;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.letter-preview-tag {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-sub);
+  text-align: left;
+  margin-bottom: 4px;
+}
 .meter-extra { color: var(--accent); font-weight: 700; }
 
 /* Selected summary chip */
@@ -1747,16 +1804,37 @@ input:focus, select:focus, textarea:focus {
     <div class="field">
       <div class="field-label">
         <span>케이크 위 문구</span>
-        <span class="field-hint">측면/상단 작성</span>
+        <span class="field-hint">Enter 줄바꿈 · 띄어쓰기 위치 유지</span>
       </div>
-      <input type="text" id="letterTop" placeholder="예) 생신 축하드려요">
+      <textarea id="letterTop" class="letter-area" rows="3" placeholder="예)&#10;엄마 생신축하드려요&#10;사랑합니다"></textarea>
+      <div class="letter-align-row" role="group" aria-label="케이크 위 문구 정렬">
+        <span class="letter-align-label">정렬</span>
+        <button type="button" class="letter-align-btn" data-align-target="letterTopAlign" data-align="left">왼쪽</button>
+        <button type="button" class="letter-align-btn active" data-align-target="letterTopAlign" data-align="center">가운데</button>
+        <button type="button" class="letter-align-btn" data-align-target="letterTopAlign" data-align="right">오른쪽</button>
+      </div>
+      <div class="letter-preview-box" id="letterTopPreviewBox" style="display:none;">
+        <span class="letter-preview-tag">위 문구 배치 미리보기</span>
+        <div id="letterTopPreviewText"></div>
+      </div>
     </div>
     <div class="field">
       <div class="field-label">
         <span>케이크 하판 문구</span>
         <span class="field-hint">위·하판 합산 계산</span>
       </div>
-      <input type="text" id="letterBoard" placeholder="예) 사랑하는 엄마께">
+      <textarea id="letterBoard" class="letter-area" rows="3" placeholder="예)&#10;건강하고 오래오래&#10;함께해요"></textarea>
+      <div class="letter-align-row" role="group" aria-label="케이크 하판 문구 정렬">
+        <span class="letter-align-label">정렬</span>
+        <button type="button" class="letter-align-btn" data-align-target="letterBoardAlign" data-align="left">왼쪽</button>
+        <button type="button" class="letter-align-btn active" data-align-target="letterBoardAlign" data-align="center">가운데</button>
+        <button type="button" class="letter-align-btn" data-align-target="letterBoardAlign" data-align="right">오른쪽</button>
+      </div>
+      <div class="letter-preview-box" id="letterBoardPreviewBox" style="display:none;">
+        <span class="letter-preview-tag">하판 문구 배치 미리보기</span>
+        <div id="letterBoardPreviewText"></div>
+      </div>
+      <p class="sec-note" style="margin:6px 0 0;">※ Enter로 줄바꿈하거나 앞쪽에 띄어쓰기를 넣은 그대로 배치해 드려요.</p>
       <div class="meter-bar">
         <span>공백 제외 <strong id="letterLen">0</strong>자 (15자 이내 무료)</span>
         <span class="meter-extra" id="letterExtra">+0원</span>
@@ -2157,7 +2235,9 @@ input:focus, select:focus, textarea:focus {
     goldCandle: 0,
     candleMemo: '',
     letterTop: '',
+    letterTopAlign: 'center',
     letterBoard: '',
+    letterBoardAlign: 'center',
     designMemo: '',
     colorMemo: '',
     lottoNum: '',
@@ -2487,6 +2567,28 @@ input:focus, select:focus, textarea:focus {
     const l = getLetterInfo();
     document.getElementById('letterLen').textContent = l.len;
     document.getElementById('letterExtra').textContent = l.extra > 0 ? `+${won(l.extra)}` : '+0원';
+
+    ['letterTop', 'letterBoard'].forEach(key => {
+      const alignKey = key + 'Align';
+      const align = state[alignKey] || 'center';
+      const ta = document.getElementById(key);
+      if (ta) ta.style.textAlign = align;
+      document.querySelectorAll(`[data-align-target="${alignKey}"]`).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.align === align);
+      });
+      const box = document.getElementById(key + 'PreviewBox');
+      const txt = document.getElementById(key + 'PreviewText');
+      if (box && txt) {
+        const val = state[key] || '';
+        if (val.replace(/\s+/g, '').length > 0) {
+          box.style.display = 'block';
+          txt.style.textAlign = align;
+          txt.textContent = val;
+        } else {
+          box.style.display = 'none';
+        }
+      }
+    });
   }
 
   function renderSticky() {
@@ -2569,9 +2671,16 @@ input:focus, select:focus, textarea:focus {
     const digitsClean = (state.goldNumDigits || '').replace(/\D/g, '');
     const numTxt = digitsClean.length ? `${digitsClean.split('').join(', ')} (${digitsClean.length}개)` : '0개';
     lines.push(`• 초: 일반초 긴초(10살) ${state.normalCandleLong || 0}개 · 작은초(1살) ${state.normalCandleShort || 0}개 / 골드 숫자초 ${numTxt} / 빨강 하트초 ${state.goldHeartCandle || 0}개 / 골드긴초 ${state.goldCandle}개${state.candleMemo ? ' (' + state.candleMemo + ')' : ''}`);
+    const alignLabel = a => (a === 'left' ? '왼쪽 정렬' : a === 'right' ? '오른쪽 정렬' : '가운데 정렬');
     if (state.letterTop || state.letterBoard) {
-      lines.push(`• 레터링(위): ${state.letterTop || '-'}`);
-      lines.push(`• 레터링(하판): ${state.letterBoard || '-'}`);
+      if (state.letterTop) {
+        lines.push(`• 레터링(위 · ${alignLabel(state.letterTopAlign)}):`);
+        state.letterTop.split(/\r?\n/).forEach(row => lines.push(`  ${row}`));
+      }
+      if (state.letterBoard) {
+        lines.push(`• 레터링(하판 · ${alignLabel(state.letterBoardAlign)}):`);
+        state.letterBoard.split(/\r?\n/).forEach(row => lines.push(`  ${row}`));
+      }
     }
     if (state.designMemo) lines.push(`• 디자인 설명: ${state.designMemo}`);
     if (state.colorMemo) lines.push(`• 색감 변경: ${state.colorMemo}`);
@@ -2800,6 +2909,13 @@ input:focus, select:focus, textarea:focus {
   bindText('candleMemo', 'candleMemo');
   bindText('letterTop', 'letterTop', () => { renderOptions(); renderSticky(); });
   bindText('letterBoard', 'letterBoard', () => { renderOptions(); renderSticky(); });
+  document.querySelectorAll('[data-align-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state[btn.dataset.alignTarget] = btn.dataset.align;
+      saveState();
+      renderOptions();
+    });
+  });
   bindText('designMemo', 'designMemo');
   bindText('colorMemo', 'colorMemo');
   bindText('lottoNum', 'lottoNum');
