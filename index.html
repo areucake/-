@@ -1960,6 +1960,10 @@ details.info-fold[open] > summary .fold-hint::after {
       </div>
       <div class="chip-row" id="moneyRow"></div>
       <div id="moneyDetailField" style="display:none;margin-top:8px;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+          <input type="text" id="moneyTotalInput" inputmode="numeric" placeholder="총 금액(만원) 예) 50" style="flex:1;min-width:0;">
+          <button type="button" id="moneySuggestBtn" class="chip" style="flex-shrink:0;white-space:nowrap;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700;">조합 추천</button>
+        </div>
         <div class="tier-select-grid">
           <div class="tier-select-box">
             <label for="money10k">만원권 (장수)</label>
@@ -1971,6 +1975,7 @@ details.info-fold[open] > summary .fold-hint::after {
           </div>
         </div>
         <div id="moneyCountInfo" class="field-hint" style="margin-top:6px;">현재 총 0장 / 최대 20장 (만원·오만원권 합계)</div>
+        <div id="moneySuggestMsg" class="field-hint" style="margin-top:2px;color:var(--accent);font-weight:600;display:none;"></div>
         <div class="field-hint" style="margin-top:2px;">지폐는 비닐 개별 포장해서 준비해 주세요.</div>
       </div>
       <div class="opt-gallery cols-3">
@@ -3480,6 +3485,48 @@ details.info-fold[open] > summary .fold-hint::after {
     });
   });
   updateMoneyCountUI();
+  const moneySuggestBtn = document.getElementById('moneySuggestBtn');
+  const moneyTotalEl = document.getElementById('moneyTotalInput');
+  const applyMoneySuggest = () => {
+    const msg = document.getElementById('moneySuggestMsg');
+    if (!moneyTotalEl || !msg) return;
+    const raw = moneyTotalEl.value.replace(/\D/g, '');
+    moneyTotalEl.value = raw;
+    const man = parseInt(raw, 10) || 0;
+    msg.style.display = 'block';
+    if (man <= 0) {
+      msg.style.color = '#B33A3A';
+      msg.textContent = '만원 단위로 금액을 입력해 주세요. (예: 50 → 50만원)';
+      return;
+    }
+    if (man > 100) {
+      msg.style.color = '#B33A3A';
+      msg.textContent = '최대 20장 기준 오만원권으로 최대 100만원까지 가능해요.';
+      return;
+    }
+    const b = man <= 20 ? 0 : Math.ceil((man - 20) / 4);
+    const a = man - 5 * b;
+    state.money10k = a > 0 ? String(a) : '0';
+    state.money50k = b > 0 ? String(b) : '0';
+    const e10 = document.getElementById('money10k');
+    const e50 = document.getElementById('money50k');
+    if (e10) e10.value = state.money10k;
+    if (e50) e50.value = state.money50k;
+    saveState();
+    updateMoneyCountUI();
+    msg.style.color = 'var(--accent)';
+    msg.textContent = `${man}만원 추천: 만원권 ${a}장 + 오만원권 ${b}장 (총 ${a + b}장 · 풍성한 조합)`;
+  };
+  if (moneySuggestBtn) moneySuggestBtn.addEventListener('click', applyMoneySuggest);
+  if (moneyTotalEl) {
+    moneyTotalEl.addEventListener('input', () => {
+      const cleaned = moneyTotalEl.value.replace(/\D/g, '');
+      if (moneyTotalEl.value !== cleaned) moneyTotalEl.value = cleaned;
+    });
+    moneyTotalEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); applyMoneySuggest(); }
+    });
+  }
   const goldNumEl = document.getElementById('goldNumDigits');
   if (goldNumEl) {
     goldNumEl.addEventListener('input', () => {
