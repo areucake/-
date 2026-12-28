@@ -2249,8 +2249,12 @@ details.info-fold[open] > summary .fold-hint::after {
         </select>
       </div>
       <div class="field">
-        <div class="field-label"><span>검색어 / 추천인</span><span class="field-hint">필수</span></div>
-        <input type="text" id="searchKeyword" required placeholder="예) 대구 떡케이크">
+        <div class="field-label"><span>검색어</span><span class="field-hint">검색 유입 시</span></div>
+        <input type="text" id="searchKeyword" placeholder="예) 대구 떡케이크">
+      </div>
+      <div class="field">
+        <div class="field-label"><span>추천인</span><span class="field-hint">지인 소개 시</span></div>
+        <input type="text" id="referrerName" placeholder="예) 홍길동 / 공방명">
       </div>
     </div>
 
@@ -2584,6 +2588,7 @@ details.info-fold[open] > summary .fold-hint::after {
     buyerPhone: '',
     visitPath: '',
     searchKeyword: '',
+    referrerName: '',
     review: '참여할게요',
     etcMemo: '',
     allergyNut: false,
@@ -3017,6 +3022,7 @@ details.info-fold[open] > summary .fold-hint::after {
     document.getElementById('buyerPhone').value = state.buyerPhone;
     document.getElementById('visitPath').value = state.visitPath;
     document.getElementById('searchKeyword').value = state.searchKeyword;
+    document.getElementById('referrerName').value = state.referrerName || '';
     document.getElementById('etcMemo').value = state.etcMemo;
     document.getElementById('allergyNutCheck').checked = !!state.allergyNut;
     document.getElementById('allergyDairyCheck').checked = !!state.allergyDairy;
@@ -3088,7 +3094,9 @@ details.info-fold[open] > summary .fold-hint::after {
     if (state.colorMemo) lines.push(`• 색감 변경: ${state.colorMemo}`);
     if (refImages.length > 0) lines.push(`• 참고 사진: ${refImages.length}장 (카카오톡으로 함께 전송 예정)`);
     if (state.lottoNum) lines.push(`• 로또 번호: ${state.lottoNum}`);
-    if (state.visitPath) lines.push(`• 방문 경로: ${state.visitPath}${state.searchKeyword ? ' (' + state.searchKeyword + ')' : ''}`);
+    if (state.visitPath) lines.push(`• 방문 경로: ${state.visitPath}`);
+    if (state.searchKeyword) lines.push(`• 검색어: ${state.searchKeyword}`);
+    if (state.referrerName) lines.push(`• 추천인: ${state.referrerName}`);
     lines.push(`• 후기 이벤트: ${state.review}`);
     if (state.etcMemo) lines.push(`• 기타 요청: ${state.etcMemo}`);
     const allergies = [];
@@ -3123,8 +3131,8 @@ details.info-fold[open] > summary .fold-hint::after {
       el.focus();
       return;
     }
-    if (!state.searchKeyword.trim()) {
-      warn.textContent = '검색어 / 추천인을 입력해 주세요.';
+    if (!state.searchKeyword.trim() && !(state.referrerName || '').trim()) {
+      warn.textContent = '검색어 또는 추천인을 입력해 주세요.';
       warn.classList.add('show');
       const el = document.getElementById('searchKeyword');
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3335,6 +3343,7 @@ details.info-fold[open] > summary .fold-hint::after {
   bindText('buyerPhone', 'buyerPhone');
   bindText('visitPath', 'visitPath');
   bindText('searchKeyword', 'searchKeyword');
+  bindText('referrerName', 'referrerName');
   bindText('etcMemo', 'etcMemo');
 
   document.getElementById('allergyNutCheck').addEventListener('change', (e) => {
