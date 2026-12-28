@@ -1960,10 +1960,11 @@ details.info-fold[open] > summary .fold-hint::after {
       </div>
       <div class="chip-row" id="moneyRow"></div>
       <div id="moneyDetailField" style="display:none;margin-top:8px;">
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
           <input type="text" id="moneyTotalInput" inputmode="numeric" placeholder="총 금액(만원) 예) 50" style="flex:1;min-width:0;">
           <button type="button" id="moneySuggestBtn" class="chip" style="flex-shrink:0;white-space:nowrap;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700;">조합 추천</button>
         </div>
+        <div class="field-hint" style="margin-bottom:8px;color:var(--accent);font-weight:600;">※ 반전케이크 지폐는 만원권+오만원권 합계 <strong>최대 20장</strong>(100만원 이내)까지만 넣을 수 있어요!</div>
         <div class="tier-select-grid">
           <div class="tier-select-box">
             <label for="money10k">만원권 (장수)</label>
