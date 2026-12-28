@@ -2231,23 +2231,39 @@ details.info-fold[open] > summary .fold-hint::after {
     </div>
 
     <div class="field">
-      <div class="field-label"><span>원하는 색감 · 디자인 참고 사진</span><span class="field-hint">선택 · 최대 5장</span></div>
+      <div class="field-label"><span>디자인 참고 사진 첨부</span><span class="field-hint">선택 · 최대 3장</span></div>
       <div class="info-soft-card" style="margin:4px 0 10px;font-size:12.5px;line-height:1.58;">
-        <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">📌 사진은 이럴 때만 첨부해 주세요!</div>
-        • 초반에 선택하신 디자인·색감 그대로 원하실 때는 <strong>첨부하지 않으셔도 돼요!</strong><br>
-        • <strong>다른 디자인</strong>을 원하시거나 참고 이미지가 있을 때만 아르 블로그·인스타(<strong>@areu_cake</strong>)에서 캡처해 올려 주세요.<br>
-        • 색감 변경을 원하실 때는 아래 색감 참고 사이트에서 원하시는 색감을 캡처해 첨부해 주세요.<br>
+        <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">📌 초반에 선택한 디자인과 다를 때만 첨부해 주세요!</div>
+        • 초반에 고르신 디자인 그대로 원하시면 <strong>첨부하지 않으셔도 돼요.</strong><br>
+        • 다른 디자인을 원하실 때만 아르 블로그 또는 인스타그램(<strong>@areu_cake</strong>)에서 캡처해 아래에 첨부해 주세요.<br>
         <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);">
           ※ 수업용 케이크 제작 불가 · 인스타/블로그 게시물 중 일부는 사전 상담 필요 · 타업체 디자인은 저작권 문제로 제작 불가
         </div>
-        <a href="https://www.instagram.com/designseeds" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;">🎨 색감 참고 사이트 (@designseeds) 보기 ›</a>
       </div>
       <label class="upload-btn">
         <input type="file" id="refImageInput" accept="image/*" multiple>
-        <span>+ 사진 선택해서 첨부 (선택)</span>
+        <span>+ 디자인 참고 사진 첨부 (선택)</span>
       </label>
       <div class="ref-preview-grid" id="refPreviewGrid" style="display:none;"></div>
-      <p class="sec-note" style="margin:6px 0 0;">※ 첨부한 사진은 주문서 제출 시 자동으로 함께 저장돼요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>색감 참고 사진 첨부</span><span class="field-hint">선택 · 최대 3장</span></div>
+      <div class="info-soft-card" style="margin:4px 0 10px;font-size:12.5px;line-height:1.58;">
+        <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">🎨 색감 변경을 원하실 때만 첨부해 주세요!</div>
+        • 선택한 디자인의 <strong>기존 색감 그대로</strong> 원하시면 첨부하지 않으셔도 돼요.<br>
+        • 색감 변경을 원하시면 아래 링크로 들어가 원하시는 색감을 <strong>캡처해서</strong> 아래에 첨부해 주세요.<br>
+        <a href="https://www.instagram.com/designseeds" target="_blank" rel="noopener" style="display:block;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--accent);text-decoration:none;">
+          <div style="font-weight:800;font-size:13px;">색감 참고 사이트 (@designseeds) 바로가기 ›</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all;">https://www.instagram.com/designseeds</div>
+        </a>
+      </div>
+      <label class="upload-btn">
+        <input type="file" id="colorImageInput" accept="image/*" multiple>
+        <span>+ 색감 참고 사진 첨부 (선택)</span>
+      </label>
+      <div class="ref-preview-grid" id="colorPreviewGrid" style="display:none;"></div>
+      <p class="sec-note" style="margin:6px 0 0;">※ 첨부한 디자인·색감 사진은 주문서 제출 시 자동으로 함께 저장돼요.</p>
     </div>
 
     <div class="two-col">
@@ -3323,7 +3339,8 @@ details.info-fold[open] > summary .fold-hint::after {
     }
     if (state.designMemo) lines.push(`• 디자인 설명: ${state.designMemo}`);
     if (state.colorMemo) lines.push(`• 색감 변경: ${state.colorMemo}`);
-    if (refImages.length > 0) lines.push(`• 참고 사진: ${refImages.length}장 (주문서와 함께 자동 첨부)`);
+    if (refImages.length > 0) lines.push(`• 디자인 참고 사진: ${refImages.length}장 (주문서와 함께 자동 첨부)`);
+    if (colorImages.length > 0) lines.push(`• 색감 참고 사진: ${colorImages.length}장 (주문서와 함께 자동 첨부)`);
     if (state.lottoNum) lines.push(`• 로또 번호: ${state.lottoNum}`);
     if (state.visitPath) lines.push(`• 방문 경로: ${state.visitPath}`);
     if (state.searchKeyword) lines.push(`• 검색어: ${state.searchKeyword}`);
@@ -4051,10 +4068,11 @@ details.info-fold[open] > summary .fold-hint::after {
       st.classList.remove('show');
       try {
         const payload = buildOrderPayload();
-        if (refImages.length > 0) {
-          submitSheetBtn.textContent = `사진 첨부 중... (${refImages.length}장)`;
+        const allPhotoItems = [...refImages, ...colorImages];
+        if (allPhotoItems.length > 0) {
+          submitSheetBtn.textContent = `사진 첨부 중... (${allPhotoItems.length}장)`;
           const compressed = [];
-          for (const item of refImages) {
+          for (const item of allPhotoItems) {
             if (item.file) {
               const res = await compressImageToDataUrl(item.file, 1200, 0.78);
               if (res) compressed.push(res);
@@ -4070,7 +4088,7 @@ details.info-fold[open] > summary .fold-hint::after {
           body: JSON.stringify(payload)
         });
         submitSheetBtn.textContent = '주문서 접수 완료 ✓';
-        const extraPhotoMsg = refImages.length > 0 ? ` 참고 사진 ${refImages.length}장도 함께 저장되었어요!` : '';
+        const extraPhotoMsg = allPhotoItems.length > 0 ? ` 참고 사진 ${allPhotoItems.length}장도 함께 저장되었어요!` : '';
         st.textContent = `주문서가 정상 접수되었어요! 카톡에 “${payload.buyerName || '제출자명'}”만 남겨주세요.${extraPhotoMsg}`;
         st.classList.add('show');
       } catch (err) {
@@ -4085,6 +4103,7 @@ details.info-fold[open] > summary .fold-hint::after {
   }
 
   let refImages = [];
+  let colorImages = [];
   function renderRefPreviews() {
     const grid = document.getElementById('refPreviewGrid');
     if (!grid) return;
@@ -4096,8 +4115,24 @@ details.info-fold[open] > summary .fold-hint::after {
     grid.style.display = 'grid';
     grid.innerHTML = refImages.map((item, idx) =>
       `<div class="ref-thumb-wrap">
-        <img src="${item.url}" alt="${item.name}" data-zoom="${item.url}" data-zoom-cap="참고 사진 ${idx + 1}">
+        <img src="${item.url}" alt="${item.name}" data-zoom="${item.url}" data-zoom-cap="디자인 참고 사진 ${idx + 1}">
         <button type="button" class="ref-del-btn" data-del-ref="${idx}" aria-label="사진 삭제">×</button>
+      </div>`
+    ).join('');
+  }
+  function renderColorPreviews() {
+    const grid = document.getElementById('colorPreviewGrid');
+    if (!grid) return;
+    if (!colorImages.length) {
+      grid.style.display = 'none';
+      grid.innerHTML = '';
+      return;
+    }
+    grid.style.display = 'grid';
+    grid.innerHTML = colorImages.map((item, idx) =>
+      `<div class="ref-thumb-wrap">
+        <img src="${item.url}" alt="${item.name}" data-zoom="${item.url}" data-zoom-cap="색감 참고 사진 ${idx + 1}">
+        <button type="button" class="ref-del-btn" data-del-color="${idx}" aria-label="사진 삭제">×</button>
       </div>`
     ).join('');
   }
@@ -4106,7 +4141,7 @@ details.info-fold[open] > summary .fold-hint::after {
     refInput.addEventListener('change', (ev) => {
       const files = Array.from(ev.target.files || []);
       for (const f of files) {
-        if (refImages.length >= 5) break;
+        if (refImages.length >= 3) break;
         const url = URL.createObjectURL(f);
         refImages.push({ name: f.name, url, file: f });
       }
@@ -4114,7 +4149,30 @@ details.info-fold[open] > summary .fold-hint::after {
       renderRefPreviews();
     });
   }
+  const colorInput = document.getElementById('colorImageInput');
+  if (colorInput) {
+    colorInput.addEventListener('change', (ev) => {
+      const files = Array.from(ev.target.files || []);
+      for (const f of files) {
+        if (colorImages.length >= 3) break;
+        const url = URL.createObjectURL(f);
+        colorImages.push({ name: f.name, url, file: f });
+      }
+      colorInput.value = '';
+      renderColorPreviews();
+    });
+  }
   document.addEventListener('click', (ev) => {
+    const delColorBtn = ev.target.closest('[data-del-color]');
+    if (delColorBtn) {
+      const idx = parseInt(delColorBtn.dataset.delColor, 10);
+      if (colorImages[idx]) {
+        URL.revokeObjectURL(colorImages[idx].url);
+        colorImages.splice(idx, 1);
+        renderColorPreviews();
+      }
+      return;
+    }
     const delBtn = ev.target.closest('[data-del-ref]');
     if (!delBtn) return;
     const idx = parseInt(delBtn.dataset.delRef, 10);
