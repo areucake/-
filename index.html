@@ -3032,7 +3032,9 @@ details.info-fold[open] > summary .fold-hint::after {
     el.innerHTML = items.map(it => {
       const val = typeof it === 'string' ? it : it.id;
       const name = typeof it === 'string' ? it : it.name;
-      const price = (typeof it === 'object' && it.price > 0) ? `<span class="chip-price">+${won(it.price)}</span>` : '';
+      const price = (typeof it === 'object' && it.priceLabel)
+        ? `<span class="chip-price">${it.priceLabel}</span>`
+        : (typeof it === 'object' && it.price > 0) ? `<span class="chip-price">+${won(it.price)}</span>` : '';
       return `<button type="button" class="chip ${activeVal === val ? 'selected' : ''}" data-${attrName}="${val}">${name}${price}</button>`;
     }).join('');
   }
@@ -3082,7 +3084,10 @@ details.info-fold[open] > summary .fold-hint::after {
     const isBanjeonDesign = curD && (curD.id === 'banjeon-basic' || curD.id === 'banjeon-plus' || curD.id === 'miyeokguk');
     document.getElementById('moneyDetailField').style.display = (state.money !== 'none' || isBanjeonDesign) ? 'block' : 'none';
 
-    renderSimpleChips('topperRow', TOPPERS, state.topper, 'topper');
+    const topperItems = isBanjeonDesign || state.money === 'banjeon'
+      ? TOPPERS.map(t => t.price > 0 ? { ...t, priceLabel: '포함' } : t)
+      : TOPPERS;
+    renderSimpleChips('topperRow', topperItems, state.topper, 'topper');
     document.getElementById('topperNotice').style.display = state.topper === 'personal' ? 'block' : 'none';
 
     renderSimpleChips('deliveryRow', ['직접 방문 픽업', '무인수령', '다마스 퀵 요청'], state.delivery, 'delivery');
