@@ -1701,28 +1701,29 @@ input:focus, select:focus, textarea:focus {
   <section class="preorder-card" aria-label="주문서 작성 전 읽어주세요">
     <h2 class="preorder-head">☑️ 주문서 작성 전 읽어주세요!</h2>
     <div class="preorder-lead">
-      <p>케이크는 맞춤형 주문제작이라<br>원하는 모든 <strong>“요청사항”</strong>과 <strong>“취향”</strong>을<br>정확하게 반영한 케이크를 제작하기 위해<br>주문서를 제출하는 형태로 예약 접수를 운영하고 있어요.</p>
+      <p>케이크는 맞춤형 주문제작이라<br>원하는 모든 <strong>“요청사항”</strong>과 <strong>“취향”</strong>을<br>정확하게 반영하기 위해<br>주문서를 제출하는 형태로 예약 접수를 운영하고 있어요.</p>
       <p>원하는 내용을 최대한 <strong>“정확”</strong>하게 <strong>“기입”</strong>해 주셔야<br>마음에 꼭 드는 케이크를 받으실 수 있어요 ☺️</p>
     </div>
     <div class="preorder-warn">
       주문서를 보고 케이크를 제작하기 때문에,<br>
-      제출 후 카톡으로 내용을 수정하시면 <strong>변경사항이 누락될 수 있어 반영이 어려워요.</strong><br>
+      제출 후 카톡으로 내용을 수정하시면<br>
+      <strong>변경사항이 누락될 수 있어 반영이 어려워요.</strong><br>
       사전에 충분히 고민하신 뒤 작성해 주세요!
-      <span class="preorder-note">(변경 사항이 생기면 주문서를 수정하거나 다시 작성해 보내주세요.)</span>
+      <span class="preorder-note">(변경이 생기면 주문서를 수정하거나 다시 작성해 보내주세요.)</span>
     </div>
     <div class="preorder-subhead">[고객님을 위한 1:1 맞춤 주문 서비스]</div>
     <ol class="preorder-steps">
       <li>
         <span class="preorder-step-num">1</span>
-        <span>아래 주문서를 작성해 <strong>[주문서 확인] → 복사 후 카카오톡으로 전송</strong>해 주세요.</span>
+        <span>아래 주문서를 작성해<br><strong>[주문서 제출]</strong>을 눌러 주세요.</span>
       </li>
       <li>
         <span class="preorder-step-num">2</span>
-        <span>전송 후 톡방에 <strong>“제출자명”</strong>을 꼭 남겨주세요.<span class="preorder-note">대기자가 많아 연락을 남겨주셔야 확인이 가능합니다 :)</span></span>
+        <span>제출 후 카톡에 <strong>“제출자명”</strong>을 꼭 남겨 주세요.<span class="preorder-note">대기자가 많아 연락을 남겨주셔야<br>확인이 가능합니다 :)</span></span>
       </li>
       <li>
         <span class="preorder-step-num">3</span>
-        <span><strong>22시 이전</strong> 주문서 확인 후 최종 금액과 입금 안내를 드려요.<span class="preorder-note">늦은 시간 연락을 원하지 않으시면 말씀해 주세요. 오전에 회신 드릴게요!</span></span>
+        <span><strong>22시 이전</strong> 주문서 확인 후<br>최종 금액과 입금 안내를 드려요.<span class="preorder-note">늦은 시간 연락이 불편하시면 아래<br><strong>[오전 회신 희망]</strong>에 체크해 주세요!</span></span>
       </li>
       <li>
         <span class="preorder-step-num">4</span>
@@ -1818,7 +1819,9 @@ input:focus, select:focus, textarea:focus {
         <span class="field-hint">단별 맛 추가금 별도 안내</span>
       </div>
       <div class="info-soft-warn" style="margin:0 0 10px;">
-        <strong>2단 케이크 필수 안내</strong> · 2단 케이크는 높이와 안전을 위해 <strong>2단 전용 투명 상자(+8,000원)</strong> 선택이 필수예요.
+        <strong>2단 케이크 필수 안내</strong><br>
+        높이와 안전한 이동을 위해<br>
+        <strong>2단 전용 투명 상자(+8,000원)</strong> 선택이 필수예요.
       </div>
       <div class="two-col" style="margin-bottom:8px;">
         <div>
@@ -2210,8 +2213,15 @@ input:focus, select:focus, textarea:focus {
 
     <div class="field">
       <label class="check-label">
+        <input type="checkbox" id="morningReplyCheck">
+        <span><strong>오전 회신 희망</strong><br><span style="font-size:12px;color:var(--muted);">늦은 시간 연락이 불편하시면 체크해 주세요.<br>다음 날 오전에 회신 드릴게요!</span></span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label class="check-label">
         <input type="checkbox" id="agreeCheck">
-        <span>개인정보 수집·이용(성함, 연락처 · 예약 및 수령 안내) 및 환불 규정(당일~3일 전 불가 / 4일 전 50%)에 동의합니다.</span>
+        <span>개인정보 수집·이용(성함, 연락처 · 예약 및 수령 안내) 및<br>환불 규정(당일~3일 전 불가 / 4일 전 50%)에 동의합니다.</span>
       </label>
     </div>
     <p class="warn-text" id="formWarn"></p>
@@ -2505,6 +2515,7 @@ input:focus, select:focus, textarea:focus {
     searchKeyword: '',
     review: '참여할게요',
     etcMemo: '',
+    morningReply: false,
     agree: false
   };
 
@@ -2894,6 +2905,7 @@ input:focus, select:focus, textarea:focus {
     document.getElementById('visitPath').value = state.visitPath;
     document.getElementById('searchKeyword').value = state.searchKeyword;
     document.getElementById('etcMemo').value = state.etcMemo;
+    document.getElementById('morningReplyCheck').checked = !!state.morningReply;
     document.getElementById('agreeCheck').checked = !!state.agree;
   }
 
@@ -2964,6 +2976,7 @@ input:focus, select:focus, textarea:focus {
     if (state.visitPath) lines.push(`• 방문 경로: ${state.visitPath}${state.searchKeyword ? ' (' + state.searchKeyword + ')' : ''}`);
     lines.push(`• 후기 이벤트: ${state.review}`);
     if (state.etcMemo) lines.push(`• 기타 요청: ${state.etcMemo}`);
+    if (state.morningReply) lines.push(`• 회신 희망 시간: 다음 날 오전 회신 희망`);
     lines.push(
       `• 개인정보·환불규정 동의: ${state.agree ? '동의함' : '미체크'}`,
       '',
@@ -3204,6 +3217,12 @@ input:focus, select:focus, textarea:focus {
   bindText('visitPath', 'visitPath');
   bindText('searchKeyword', 'searchKeyword');
   bindText('etcMemo', 'etcMemo');
+
+  document.getElementById('morningReplyCheck').addEventListener('change', (e) => {
+    state.morningReply = e.target.checked;
+    saveState();
+    renderSticky();
+  });
 
   document.getElementById('agreeCheck').addEventListener('change', (e) => {
     state.agree = e.target.checked;
