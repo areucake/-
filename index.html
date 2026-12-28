@@ -2387,10 +2387,12 @@ details.info-fold[open] > summary .fold-hint::after {
       </div>
       <div class="order-preview" id="orderTextPreview"></div>
       <div class="copy-toast" id="copyToast">주문서를 복사했어요! 카카오톡 채팅창에 붙여넣기 해주세요.</div>
+      <div class="copy-toast" id="submitToast" style="background:rgba(46,125,50,0.12);color:#1B5E20;border:1px solid rgba(46,125,50,0.28);margin-top:8px;"></div>
     </div>
-    <div class="modal-actions">
+    <div class="modal-actions" style="flex-wrap:wrap;">
+      <button type="button" class="btn-primary" id="submitSheetBtn" style="flex:1 1 100%;margin-bottom:4px;">주문서 제출하기 (자동 접수)</button>
       <button type="button" class="btn-secondary" id="copyOrderBtn">주문서 복사</button>
-      <a class="btn-primary" href="https://pf.kakao.com/_kZkmj" target="_blank" rel="noopener" id="kakaoBtn">카카오톡 전송</a>
+      <a class="btn-secondary" href="https://pf.kakao.com/_kZkmj" target="_blank" rel="noopener" id="kakaoBtn" style="text-align:center;text-decoration:none;">카카오톡 열기</a>
     </div>
   </div>
 </div>
@@ -3207,7 +3209,67 @@ details.info-fold[open] > summary .fold-hint::after {
 
     document.getElementById('orderTextPreview').textContent = buildOrderText();
     document.getElementById('copyToast').classList.remove('show');
+    const st = document.getElementById('submitToast');
+    if (st) { st.classList.remove('show'); st.textContent = ''; }
+    const sBtn = document.getElementById('submitSheetBtn');
+    if (sBtn) {
+      sBtn.disabled = false;
+      sBtn.textContent = '주문서 제출하기 (자동 접수)';
+    }
     document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwIw22D44z-1SP_KiZ9m7Sit6j3e-3iWJImeUVF2zk4VUBRN77byCHNzviqBAdnnM50/exec';
+  function buildOrderPayload() {
+    const d = getDesign();
+    const { items, total } = calcBreakdown();
+    let flavorText = '';
+    if (isTwoTierSelected()) {
+      const sheetName = state.twoTierSheet === 'genoise' ? '쌀찜제누와즈' : '떡 시트';
+      const tf = FLAVORS.find(f => f.id === state.topTierFlavor);
+      const bf = FLAVORS.find(f => f.id === state.bottomTierFlavor);
+      flavorText = `[${sheetName}] 윗단: ${tf ? tf.name : ''} / 아랫단: ${bf ? bf.name : ''}`;
+    } else {
+      const fl = FLAVORS.find(f => f.id === state.flavorId);
+      flavorText = fl ? fl.name : '';
+    }
+    const candleParts = [];
+    const digitsClean = (state.goldNumDigits || '').replace(/\D/g, '');
+    if (digitsClean) candleParts.push(`골드숫자초(${digitsClean})`);
+    if (state.goldHeartCandle > 0) candleParts.push(`빨강하트초 ${state.goldHeartCandle}개`);
+    if (state.normalCandleLong > 0) candleParts.push(`긴초 ${state.normalCandleLong}개`);
+    if (state.normalCandleShort > 0) candleParts.push(`작은초 ${state.normalCandleShort}개`);
+    const letterParts = [];
+    if (state.letterTop && state.letterTop.trim()) letterParts.push(`위: ${state.letterTop.trim()}`);
+    if (state.letterBoard && state.letterBoard.trim()) letterParts.push(`하판: ${state.letterBoard.trim()}`);
+    const moneyParts = [];
+    if ((state.money10k || '').trim()) moneyParts.push(`만원권 ${state.money10k.trim()}`);
+    if ((state.money50k || '').trim()) moneyParts.push(`오만원권 ${state.money50k.trim()}`);
+    const allergyParts = [];
+    if (state.allergyNut) allergyParts.push('견과류');
+    if (state.allergyDairy) allergyParts.push('유제품');
+    const summaryParts = items.map(it => `${it.label}(${it.text || won(it.price)})`);
+    if (moneyParts.length) summaryParts.push(`지폐:${moneyParts.join('/')}`);
+    if (allergyParts.length) summaryParts.push(`알러지:${allergyParts.join(',')}`);
+    if (state.morningReply) summaryParts.push('오전회신희망');
+    return {
+      name: (state.customerName || '').trim(),
+      phone: (state.phone || '').trim(),
+      age: (state.age || '').trim(),
+      pickupDate: (state.pickupDate || '').trim(),
+      pickupTime: (state.pickupTime || '').trim(),
+      delivery: state.delivery || '',
+      design: d ? d.name : '',
+      size: state.size || '',
+      flavor: flavorText,
+      sweetNut: `${state.sweet || ''} / ${state.nut || ''}${allergyParts.length ? ' (알러지:' + allergyParts.join(',') + ')' : ''}`,
+      box: state.box || '',
+      candles: candleParts.join(', ') || '없음',
+      lettering: letterParts.join(' / ') || '없음',
+      summary: summaryParts.join(' · '),
+      total: won(total),
+      rawText: buildOrderText()
+    };
   }
 
   // Lightbox helpers
@@ -3478,6 +3540,37 @@ details.info-fold[open] > summary .fold-hint::after {
       : `위 주문서 텍스트가 선택됐어요. 길게 눌러 복사한 뒤 카카오톡에 붙여넣기 해주세요.${extraPhotoMsg}`;
     toast.classList.add('show');
   });
+
+  const submitSheetBtn = document.getElementById('submitSheetBtn');
+  if (submitSheetBtn) {
+    submitSheetBtn.addEventListener('click', async () => {
+      if (submitSheetBtn.disabled) return;
+      submitSheetBtn.disabled = true;
+      submitSheetBtn.textContent = '접수 중...';
+      const st = document.getElementById('submitToast');
+      st.classList.remove('show');
+      try {
+        const payload = buildOrderPayload();
+        await fetch(SHEETS_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        submitSheetBtn.textContent = '주문서 접수 완료 ✓';
+        const extraPhotoMsg = refImages.length > 0 ? ` 참고 사진 ${refImages.length}장도 카톡으로 함께 보내주세요!` : '';
+        st.textContent = `주문서가 정상 접수되었어요! 카톡에 “${payload.name || '제출자명'}”만 남겨주세요.${extraPhotoMsg}`;
+        st.classList.add('show');
+      } catch (err) {
+        submitSheetBtn.disabled = false;
+        submitSheetBtn.textContent = '주문서 제출하기 (자동 접수)';
+        st.style.background = 'rgba(183,28,28,0.1)';
+        st.style.color = '#B71C1C';
+        st.textContent = '전송에 실패했어요. 아래 [주문서 복사] 후 카카오톡으로 보내주세요.';
+        st.classList.add('show');
+      }
+    });
+  }
 
   let refImages = [];
   function renderRefPreviews() {
