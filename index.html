@@ -7,6 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>아르케이크 주문서</title>
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <meta name="description" content="기운을 담아, 마음을 잇는 떡케이크 · 아르케이크(areu) 온라인 주문서 및 견적 계산">
 <meta property="og:title" content="아르케이크 (areu)">
 <meta property="og:description" content="소중한 날을 빛내는 단 하나의 떡케이크, 취향에 맞춰 편하게 담아보세요.">
@@ -2258,7 +2259,18 @@ details.info-fold[open] > summary .fold-hint::after {
         <p style="margin-top:8px;color:var(--danger);font-weight:600;">※ 사전 상담 시 무인수령하기로 안내받으신 분만<br>체크해 주세요!</p>
       </details>
       <div id="quickFields" style="display:none;margin-top:10px;">
-        <input type="text" id="quickAddr" placeholder="퀵 배송 받을 주소 (대구 전지역 다마스 퀵)">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input type="text" id="quickAddr" placeholder="주소 검색 버튼을 눌러 주세요" style="flex:1;min-width:0;" readonly>
+          <button type="button" id="quickAddrSearchBtn" class="chip" style="flex-shrink:0;white-space:nowrap;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700;">주소 검색</button>
+        </div>
+        <div id="quickPostcodeWrap" style="display:none;position:relative;margin-top:8px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surface-soft);border-bottom:1px solid var(--border);font-size:12px;color:var(--ink);">
+            <strong>도로명 / 지번 주소 검색</strong>
+            <button type="button" id="quickPostcodeCloseBtn" style="border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;padding:2px 6px;">닫기 ✕</button>
+          </div>
+          <div id="quickPostcodeLayer" style="width:100%;height:360px;"></div>
+        </div>
+        <input type="text" id="quickAddrDetail" style="margin-top:8px;" placeholder="상세주소 (동 · 호수 · 층수 · 건물명 등 필수)">
         <input type="text" id="quickReceiver" style="margin-top:8px;" placeholder="받는 분 성함 / 연락처">
         <div class="callout sage">퀵비는 거리 확인 후 카톡으로 별도 안내드려요 (대구 보통 10,000~15,000원).</div>
       </div>
@@ -2644,6 +2656,7 @@ details.info-fold[open] > summary .fold-hint::after {
     pickupTime: '',
     delivery: '직접 방문 픽업',
     quickAddr: '',
+    quickAddrDetail: '',
     quickReceiver: '',
     buyerName: '',
     buyerAge: '',
@@ -3167,6 +3180,7 @@ details.info-fold[open] > summary .fold-hint::after {
     document.getElementById('pickupDate').value = state.pickupDate;
     document.getElementById('pickupTime').value = state.pickupTime;
     document.getElementById('quickAddr').value = state.quickAddr;
+    document.getElementById('quickAddrDetail').value = state.quickAddrDetail || '';
     document.getElementById('quickReceiver').value = state.quickReceiver;
     document.getElementById('buyerName').value = state.buyerName;
     document.getElementById('buyerAge').value = state.buyerAge;
@@ -3204,7 +3218,8 @@ details.info-fold[open] > summary .fold-hint::after {
       `• 수령 방법: ${state.delivery}`,
     ];
     if (state.delivery === '다마스 퀵 요청') {
-      lines.push(`• 퀵 주소: ${state.quickAddr || '-'}`);
+      const fullAddr = [state.quickAddr, state.quickAddrDetail].filter(Boolean).join(' ');
+      lines.push(`• 퀵 주소: ${fullAddr || '-'}`);
       lines.push(`• 받는 분: ${state.quickReceiver || '-'}`);
     }
     lines.push(
@@ -3291,6 +3306,24 @@ details.info-fold[open] > summary .fold-hint::after {
       warn.classList.add('show');
       document.getElementById('sizeSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
+    }
+    if (state.delivery === '다마스 퀵 요청') {
+      if (!state.quickAddr.trim()) {
+        warn.textContent = '다마스 퀵 배송 주소를 검색해서 입력해 주세요.';
+        warn.classList.add('show');
+        const el = document.getElementById('quickAddr');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus();
+        return;
+      }
+      if (!(state.quickAddrDetail || '').trim()) {
+        warn.textContent = '상세주소(동·호수·층수 등)를 입력해 주세요.';
+        warn.classList.add('show');
+        const el = document.getElementById('quickAddrDetail');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus();
+        return;
+      }
     }
     if (!state.visitPath) {
       warn.textContent = '방문 경로를 선택해 주세요.';
@@ -3785,7 +3818,54 @@ details.info-fold[open] > summary .fold-hint::after {
   bindText('pickupDate', 'pickupDate');
   bindText('pickupTime', 'pickupTime');
   bindText('quickAddr', 'quickAddr');
+  bindText('quickAddrDetail', 'quickAddrDetail');
   bindText('quickReceiver', 'quickReceiver');
+
+  function openQuickPostcode() {
+    const wrap = document.getElementById('quickPostcodeWrap');
+    const layer = document.getElementById('quickPostcodeLayer');
+    if (!wrap || !layer) return;
+    if (typeof daum === 'undefined' || !daum.Postcode) {
+      const el = document.getElementById('quickAddr');
+      if (el) {
+        el.removeAttribute('readonly');
+        el.placeholder = '주소 검색을 불러오지 못해 직접 입력해 주세요';
+        el.focus();
+      }
+      return;
+    }
+    wrap.style.display = 'block';
+    layer.innerHTML = '';
+    new daum.Postcode({
+      oncomplete: function(data) {
+        let addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+        if (data.buildingName && !addr.includes(data.buildingName)) {
+          addr += ` (${data.buildingName})`;
+        }
+        state.quickAddr = addr;
+        const addrEl = document.getElementById('quickAddr');
+        if (addrEl) addrEl.value = addr;
+        wrap.style.display = 'none';
+        saveState();
+        const detailEl = document.getElementById('quickAddrDetail');
+        if (detailEl) detailEl.focus();
+      },
+      width: '100%',
+      height: '100%'
+    }).embed(layer);
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const quickSearchBtn = document.getElementById('quickAddrSearchBtn');
+  if (quickSearchBtn) quickSearchBtn.addEventListener('click', openQuickPostcode);
+  const quickAddrInput = document.getElementById('quickAddr');
+  if (quickAddrInput) quickAddrInput.addEventListener('click', () => {
+    if (quickAddrInput.hasAttribute('readonly')) openQuickPostcode();
+  });
+  const quickCloseBtn = document.getElementById('quickPostcodeCloseBtn');
+  if (quickCloseBtn) quickCloseBtn.addEventListener('click', () => {
+    const wrap = document.getElementById('quickPostcodeWrap');
+    if (wrap) wrap.style.display = 'none';
+  });
   bindText('buyerName', 'buyerName');
   bindText('buyerAge', 'buyerAge');
   bindText('buyerPhone', 'buyerPhone');
