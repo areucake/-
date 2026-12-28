@@ -2119,6 +2119,39 @@ details.info-fold[open] > summary .fold-hint::after {
       <span style="font-size:12px;">배송지: 대구광역시 수성구 용학로 30길 45, 2층 아르 (010-4023-9348)</span>
     </div>
 
+    <details class="info-soft-card info-fold" id="letterSuggestFold" style="margin-bottom:14px;">
+      <summary>
+        <span>✨ 문구가 고민되시나요? (15자 무료 추천)</span>
+        <span class="info-fold-cue">눌러서 보기 ▾</span>
+      </summary>
+      <div class="info-soft-body" style="padding-top:10px;">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">행사 목적</div>
+        <div class="chip-row" id="lsOccasionRow" style="margin-bottom:10px;">
+          <button type="button" class="chip selected" data-ls-occ="birthday">생신/생일</button>
+          <button type="button" class="chip" data-ls-occ="milestone">환갑/칠순/팔순</button>
+          <button type="button" class="chip" data-ls-occ="wedding">결혼기념일</button>
+          <button type="button" class="chip" data-ls-occ="retire">승진/퇴임</button>
+          <button type="button" class="chip" data-ls-occ="baby">백일/돌/출산</button>
+          <button type="button" class="chip" data-ls-occ="thanks">감사/용돈</button>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">받는 대상</div>
+        <div class="chip-row" id="lsTargetRow" style="margin-bottom:10px;">
+          <button type="button" class="chip selected" data-ls-tgt="엄마">엄마</button>
+          <button type="button" class="chip" data-ls-tgt="아빠">아빠</button>
+          <button type="button" class="chip" data-ls-tgt="부모님">부모님</button>
+          <button type="button" class="chip" data-ls-tgt="배우자">배우자</button>
+          <button type="button" class="chip" data-ls-tgt="선생님">선생님/상사</button>
+          <button type="button" class="chip" data-ls-tgt="아기">아기</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px;">
+          <input type="text" id="lsNameInput" placeholder="이름(선택) 예) 영희, 주안" style="flex:1;min-width:0;">
+          <button type="button" id="lsGenBtn" class="chip selected" style="flex-shrink:0;white-space:nowrap;font-weight:700;">문구 추천</button>
+        </div>
+        <div id="lsResultList" style="display:none;flex-direction:column;gap:6px;"></div>
+        <div class="field-hint" style="margin-top:6px;">추천 문구를 누르면 <strong>케이크 위 문구</strong>에 바로 들어가요. (공백 제외 15자 이내)</div>
+      </div>
+    </details>
+
     <div class="field">
       <div class="field-label">
         <span>케이크 위 문구</span>
@@ -3527,6 +3560,130 @@ details.info-fold[open] > summary .fold-hint::after {
       if (e.key === 'Enter') { e.preventDefault(); applyMoneySuggest(); }
     });
   }
+
+  // Lettering phrase recommender (<= 15 chars excluding spaces)
+  let lsOcc = 'birthday';
+  let lsTgt = '엄마';
+  const countNoSpace = (s) => String(s || '').replace(/\s+/g, '').length;
+  function generateLetterPhrases(occ, tgt, rawName) {
+    const nm = String(rawName || '').trim();
+    const who = nm || tgt;
+    const pool = {
+      birthday: [
+        `${who}\n생신 축하드려요`,
+        `사랑하는 ${who}\n건강하세요`,
+        `${who} 생일 축하해\n늘 행복하자`,
+        `태어나줘서 고마워요\n${who} 사랑해요`,
+        `${who}\n오래오래 함께해요`,
+        `오늘의 주인공 ${who}\n축하해요`
+      ],
+      milestone: [
+        `${who} 인생은\n지금부터`,
+        `환갑 축하드려요\n${who} 사랑해요`,
+        `칠순 축하드려요\n늘 건강하세요`,
+        `팔순 축하드려요\n존경하고 사랑해요`,
+        `꽃길만 걸으세요\n${who} 감사해요`,
+        `${who} 두번째 청춘\n응원합니다`
+      ],
+      wedding: [
+        `${who}\n결혼기념일 축하해`,
+        `함께한 모든 날\n앞으로도 영원히`,
+        `다시 태어나도\n당신과 함께`,
+        `사랑하는 ${who}\n고맙고 사랑해`,
+        `우리 앞으로도\n행복하게 살자`
+      ],
+      retire: [
+        `${who} 수고하셨어요\n꽃길만 걸으세요`,
+        `${who} 승진 축하해요\n앞날을 응원해요`,
+        `존경하는 ${who}\n늘 감사했습니다`,
+        `새로운 시작을\n진심으로 응원해요`,
+        `그동안의 노고에\n감사드립니다`
+      ],
+      baby: [
+        `${who} 백일 축하해\n건강하게 자라렴`,
+        `${who} 첫 생일 축하해\n사랑해`,
+        `사랑하는 ${who}\n무럭무럭 자라자`,
+        `소중한 우리 ${who}\n환영하고 사랑해`,
+        `우리 아기 ${who}\n늘 웃음 가득하길`
+      ],
+      thanks: [
+        `${who} 감사해요\n늘 사랑합니다`,
+        `받으세요 마음\n${who} 건강하세요`,
+        `${who} 항상 고마워요\n행복하세요`,
+        `용돈은 거들뿐\n사랑해요 ${who}`,
+        `덕분에 행복해요\n${who} 사랑해요`
+      ]
+    };
+    const seen = new Set();
+    const out = [];
+    (pool[occ] || pool.birthday).forEach(p => {
+      const len = countNoSpace(p);
+      if (len > 0 && len <= 15 && !seen.has(p)) {
+        seen.add(p);
+        out.push({ text: p, len });
+      }
+    });
+    if (!out.length) {
+      out.push({ text: `${tgt} 축하해요\n사랑합니다`, len: countNoSpace(`${tgt} 축하해요사랑합니다`) });
+    }
+    return out.slice(0, 5);
+  }
+  const lsOccRow = document.getElementById('lsOccasionRow');
+  const lsTgtRow = document.getElementById('lsTargetRow');
+  const lsGenBtn = document.getElementById('lsGenBtn');
+  const lsNameEl = document.getElementById('lsNameInput');
+  const lsResultList = document.getElementById('lsResultList');
+  function renderLetterSuggestions() {
+    if (!lsResultList) return;
+    const phrases = generateLetterPhrases(lsOcc, lsTgt, lsNameEl ? lsNameEl.value : '');
+    lsResultList.style.display = 'flex';
+    lsResultList.innerHTML = phrases.map((item, idx) =>
+      `<button type="button" class="chip" data-ls-pick="${idx}" style="width:100%;justify-content:space-between;text-align:left;padding:10px 12px;border-radius:10px;line-height:1.35;">
+        <span style="white-space:pre-line;font-weight:600;">${item.text.replace(/</g, '&lt;')}</span>
+        <span style="font-size:11px;color:var(--muted);flex-shrink:0;margin-left:8px;">${item.len}자</span>
+      </button>`
+    ).join('');
+    lsResultList.querySelectorAll('[data-ls-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = phrases[Number(btn.dataset.lsPick)];
+        if (!chosen) return;
+        state.letterTop = chosen.text;
+        const topEl = document.getElementById('letterTop');
+        if (topEl) {
+          topEl.value = chosen.text;
+          topEl.dispatchEvent(new Event('input', { bubbles: true }));
+          topEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        saveState();
+        renderSticky();
+      });
+    });
+  }
+  if (lsOccRow) {
+    lsOccRow.querySelectorAll('[data-ls-occ]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lsOcc = btn.dataset.lsOcc;
+        lsOccRow.querySelectorAll('[data-ls-occ]').forEach(b => b.classList.toggle('selected', b === btn));
+        renderLetterSuggestions();
+      });
+    });
+  }
+  if (lsTgtRow) {
+    lsTgtRow.querySelectorAll('[data-ls-tgt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lsTgt = btn.dataset.lsTgt;
+        lsTgtRow.querySelectorAll('[data-ls-tgt]').forEach(b => b.classList.toggle('selected', b === btn));
+        renderLetterSuggestions();
+      });
+    });
+  }
+  if (lsGenBtn) lsGenBtn.addEventListener('click', renderLetterSuggestions);
+  if (lsNameEl) {
+    lsNameEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); renderLetterSuggestions(); }
+    });
+  }
+
   const goldNumEl = document.getElementById('goldNumDigits');
   if (goldNumEl) {
     goldNumEl.addEventListener('input', () => {
