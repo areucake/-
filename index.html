@@ -2083,9 +2083,11 @@ details.info-fold[open] > summary .fold-hint::after {
       <h2 class="sec-title">5. 레터링 · 디자인 요청</h2>
       <span class="sec-badge">15자 이내 무료</span>
     </div>
-    <div class="info-soft-warn" role="note" aria-label="감사장 주문 안내">
+    <div class="info-soft-warn" id="certNoticeBox" style="display:none;" role="note" aria-label="감사장 주문 안내">
       <strong>📜 감사장(감사패) 케이크 주문 시 꼭 확인해 주세요!</strong><br>
-      감사장 문구는 <strong>이 주문서에 적지 마시고</strong>, 아래 외부 프린팅 업체에서 직접 상담·주문해 주세요! (배송 2일 소요 · 커팅 없이 주문)<br>
+      감사장 문구는 <strong>이 주문서에 적지 마시고</strong>,<br>
+      아래 외부 프린팅 업체에서 직접 상담·주문해 주세요!<br>
+      (배송 2일 소요 · 커팅 없이 주문)<br>
       <a href="https://naver.me/xFrMkvaP" target="_blank" rel="noopener">감사장 프린팅 업체 바로가기 ↗</a>
       <div class="cert-size-grid">
         <div class="cert-size-pill">사각 2호 · 11×17cm</div>
@@ -2795,6 +2797,12 @@ details.info-fold[open] > summary .fold-hint::after {
     const el = document.getElementById('flavorList');
     const twoTier = isTwoTierSelected();
     document.getElementById('twoTierFlavorField').style.display = twoTier ? 'block' : 'none';
+    const certBox = document.getElementById('certNoticeBox');
+    if (certBox) {
+      const curD = getDesign();
+      const isCert = !!(curD && (curD.id === 'certificate' || String(curD.id).startsWith('cert-')));
+      certBox.style.display = isCert ? 'block' : 'none';
+    }
     el.style.display = twoTier ? 'none' : '';
     const topSel = document.getElementById('topTierFlavor');
     const botSel = document.getElementById('bottomTierFlavor');
@@ -2917,7 +2925,7 @@ details.info-fold[open] > summary .fold-hint::after {
     renderSimpleChips('topperRow', TOPPERS, state.topper, 'topper');
     document.getElementById('topperNotice').style.display = state.topper === 'personal' ? 'block' : 'none';
 
-    renderSimpleChips('deliveryRow', ['직접 방문 픽업', '다마스 퀵 요청'], state.delivery, 'delivery');
+    renderSimpleChips('deliveryRow', ['직접 방문 픽업', '무인수령', '다마스 퀵 요청'], state.delivery, 'delivery');
     document.getElementById('quickFields').style.display = state.delivery === '다마스 퀵 요청' ? 'block' : 'none';
 
     renderSimpleChips('reviewRow', ['참여할게요', '참여 안 할게요'], state.review, 'review');
