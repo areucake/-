@@ -2873,21 +2873,23 @@ details.info-fold[open] > summary .fold-hint::after {
           if (!list.some(f => f.id === state.bottomTierFlavor)) state.bottomTierFlavor = list[0].id;
           saveState();
           renderFlavors();
-          renderSummary();
+          renderSticky();
         });
       });
     }
     if (sheetRow) {
       sheetRow.querySelectorAll('[data-sheet]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.sheet === sheetType);
+        const isSel = btn.dataset.sheet === sheetType;
+        btn.classList.toggle('selected', isSel);
+        btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
       });
     }
     if (topSel && botSel) {
       if (!topSel.dataset.ready) {
         topSel.dataset.ready = '1';
         botSel.dataset.ready = '1';
-        topSel.addEventListener('change', () => { state.topTierFlavor = topSel.value; saveState(); renderSummary(); });
-        botSel.addEventListener('change', () => { state.bottomTierFlavor = botSel.value; saveState(); renderSummary(); });
+        topSel.addEventListener('change', () => { state.topTierFlavor = topSel.value; saveState(); renderSticky(); });
+        botSel.addEventListener('change', () => { state.bottomTierFlavor = botSel.value; saveState(); renderSticky(); });
       }
       const spec = getTwoTierSpec(state.size);
       const topLbl = document.getElementById('topTierLabel');
@@ -2896,7 +2898,7 @@ details.info-fold[open] > summary .fold-hint::after {
       if (botLbl) botLbl.textContent = spec.topLabel === spec.botLabel ? `아랫단 맛 (${spec.botLabel})` : `아랫단 맛 (${spec.botLabel} · 큰 사이즈)`;
       const makeOpts = (priceKey) => filteredFlavors.map(f => {
         const p = f.prices ? (f.prices[priceKey] || 0) : 0;
-        const pTxt = p > 0 ? ` (+${won(p)})` : ' (기본)';
+        const pTxt = p > 0 ? ` (+${won(p)})` : (String(f.name).includes('(기본)') ? '' : ' (기본)');
         return `<option value="${f.id}">${f.name}${pTxt}</option>`;
       }).join('');
       const sig = `${sheetType}_${spec.topKey}_${spec.botKey}`;
@@ -3225,7 +3227,7 @@ details.info-fold[open] > summary .fold-hint::after {
     const { items, total } = calcBreakdown();
     let flavorText = '';
     if (isTwoTierSelected()) {
-      const sheetName = state.twoTierSheet === 'genoise' ? '쌀찜제누와즈' : '떡 시트';
+      const sheetName = state.twoTierSheet === 'rice' ? '쌀찜제누와즈' : '떡 시트';
       const tf = FLAVORS.find(f => f.id === state.topTierFlavor);
       const bf = FLAVORS.find(f => f.id === state.bottomTierFlavor);
       flavorText = `[${sheetName}] 윗단: ${tf ? tf.name : ''} / 아랫단: ${bf ? bf.name : ''}`;
@@ -3253,9 +3255,9 @@ details.info-fold[open] > summary .fold-hint::after {
     if (allergyParts.length) summaryParts.push(`알러지:${allergyParts.join(',')}`);
     if (state.morningReply) summaryParts.push('오전회신희망');
     return {
-      name: (state.customerName || '').trim(),
-      phone: (state.phone || '').trim(),
-      age: (state.age || '').trim(),
+      name: (state.buyerName || state.customerName || '').trim(),
+      phone: (state.buyerPhone || state.phone || '').trim(),
+      age: (state.buyerAge || state.age || '').trim(),
       pickupDate: (state.pickupDate || '').trim(),
       pickupTime: (state.pickupTime || '').trim(),
       delivery: state.delivery || '',
