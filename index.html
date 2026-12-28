@@ -1854,7 +1854,7 @@ details.info-fold[open] > summary .fold-hint::after {
     <div class="field" id="twoTierFlavorField" style="display:none;">
       <div class="field-label">
         <span>2단 윗단·아랫단 맛 <span class="req">*</span></span>
-        <span class="field-hint">단별 맛 추가금 별도 안내</span>
+        <span class="field-hint">선택 사이즈별 추가금 자동 반영</span>
       </div>
       <div class="info-soft-warn" style="margin:0 0 10px;">
         <strong>2단 케이크 필수 안내</strong><br>
@@ -1872,23 +1872,19 @@ details.info-fold[open] > summary .fold-hint::after {
       </div>
       <div class="two-col" style="margin-bottom:8px;">
         <div>
-          <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;">윗단 맛 (작은 사이즈)</div>
+          <div id="topTierLabel" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;">윗단 맛 (작은 사이즈)</div>
           <select id="topTierFlavor"></select>
         </div>
         <div>
-          <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;">아랫단 맛 (큰 사이즈)</div>
+          <div id="bottomTierLabel" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;">아랫단 맛 (큰 사이즈)</div>
           <select id="bottomTierFlavor"></select>
         </div>
       </div>
       <input type="text" id="twoTierFlavor" placeholder="추가 요청 (예: 윗단/아랫단 시트 비율·메모 등)">
-      <div class="opt-gallery">
-        <button type="button" class="opt-thumb-card" data-zoom="images/opt_2tier_top.jpg" data-zoom-cap="2단 윗단 디자인 예시">
-          <img class="opt-thumb-img" src="images/opt_2tier_top.jpg" alt="2단 윗단 예시" loading="lazy">
-          <span class="opt-thumb-cap">2단 윗단 예시</span>
-        </button>
+      <div class="opt-gallery cols-1">
         <button type="button" class="opt-thumb-card" data-zoom="images/opt_2tier_box.jpg" data-zoom-cap="2단 전용 투명 상자 (+8,000원 · 필수)">
           <img class="opt-thumb-img" src="images/opt_2tier_box.jpg" alt="2단 투명 상자 (필수)" loading="lazy">
-          <span class="opt-thumb-cap">2단 투명 상자 (필수)</span>
+          <span class="opt-thumb-cap">2단 투명 상자 (+8,000원 · 필수)</span>
         </button>
       </div>
     </div>
@@ -2651,6 +2647,16 @@ details.info-fold[open] > summary .fold-hint::after {
     return { len, over, extra };
   }
 
+  function getTwoTierSpec(size) {
+    const s = String(size || '');
+    if (s.includes('1+3') || s.includes('3호+1호')) return { topLabel: '1호', topKey: 's1', botLabel: '3호', botKey: 's3' };
+    if (s.includes('2+4') || s.includes('4호+2호')) return { topLabel: '2호', topKey: 's2', botLabel: '4호', botKey: 's4' };
+    if (s.includes('2호+미니')) return { topLabel: '미니', topKey: 's1', botLabel: '2호', botKey: 's2' };
+    if (s.includes('미니 2단')) return { topLabel: '미니', topKey: 's1', botLabel: '미니', botKey: 's1' };
+    if (s.includes('2호 2단')) return { topLabel: '2호', topKey: 's2', botLabel: '2호', botKey: 's2' };
+    return { topLabel: '1호', topKey: 's1', botLabel: '1호', botKey: 's1' };
+  }
+
   function calcBreakdown() {
     const items = [];
     let total = 0;
@@ -2662,10 +2668,18 @@ details.info-fold[open] > summary .fold-hint::after {
     }
 
     if (isTwoTierSelected()) {
+      const spec = getTwoTierSpec(state.size);
       const tf = FLAVORS.find(f => f.id === state.topTierFlavor) || FLAVORS[0];
       const bf = FLAVORS.find(f => f.id === state.bottomTierFlavor) || FLAVORS[0];
-      if (tf.id !== 'baekseolgi' || bf.id !== 'baekseolgi') {
-        items.push({ label: `2단 맛 (윗단 ${tf.name} / 아랫단 ${bf.name})`, price: 0, text: '별도 안내' });
+      const tp = tf.prices ? (tf.prices[spec.topKey] || 0) : 0;
+      const bp = bf.prices ? (bf.prices[spec.botKey] || 0) : 0;
+      if (tp > 0) {
+        items.push({ label: `윗단 맛 (${spec.topLabel}) · ${tf.name}`, price: tp });
+        total += tp;
+      }
+      if (bp > 0) {
+        items.push({ label: `아랫단 맛 (${spec.botLabel}) · ${bf.name}`, price: bp });
+        total += bp;
       }
     } else {
       const fl = FLAVORS.find(f => f.id === state.flavorId);
@@ -2858,11 +2872,21 @@ details.info-fold[open] > summary .fold-hint::after {
         topSel.addEventListener('change', () => { state.topTierFlavor = topSel.value; saveState(); renderSummary(); });
         botSel.addEventListener('change', () => { state.bottomTierFlavor = botSel.value; saveState(); renderSummary(); });
       }
-      const opts = filteredFlavors.map(f => `<option value="${f.id}">${f.name}${f.id === 'baekseolgi' ? ' (기본)' : ' (추가금 별도)'}</option>`).join('');
-      if (topSel.dataset.sheet !== sheetType) {
-        topSel.innerHTML = opts;
-        botSel.innerHTML = opts;
-        topSel.dataset.sheet = sheetType;
+      const spec = getTwoTierSpec(state.size);
+      const topLbl = document.getElementById('topTierLabel');
+      const botLbl = document.getElementById('bottomTierLabel');
+      if (topLbl) topLbl.textContent = spec.topLabel === spec.botLabel ? `윗단 맛 (${spec.topLabel})` : `윗단 맛 (${spec.topLabel} · 작은 사이즈)`;
+      if (botLbl) botLbl.textContent = spec.topLabel === spec.botLabel ? `아랫단 맛 (${spec.botLabel})` : `아랫단 맛 (${spec.botLabel} · 큰 사이즈)`;
+      const makeOpts = (priceKey) => filteredFlavors.map(f => {
+        const p = f.prices ? (f.prices[priceKey] || 0) : 0;
+        const pTxt = p > 0 ? ` (+${won(p)})` : ' (기본)';
+        return `<option value="${f.id}">${f.name}${pTxt}</option>`;
+      }).join('');
+      const sig = `${sheetType}_${spec.topKey}_${spec.botKey}`;
+      if (topSel.dataset.sig !== sig) {
+        topSel.innerHTML = makeOpts(spec.topKey);
+        botSel.innerHTML = makeOpts(spec.botKey);
+        topSel.dataset.sig = sig;
       }
       topSel.value = state.topTierFlavor;
       botSel.value = state.bottomTierFlavor;
@@ -3067,7 +3091,14 @@ details.info-fold[open] > summary .fold-hint::after {
       `• 디자인: ${d ? d.name : '-'}`,
       `• 사이즈: ${state.size || '-'}`,
       `• 맛: ${isTwoTierSelected()
-        ? `[${state.twoTierSheet === 'rice' ? '쌀찜제누와즈 통일' : '떡 시트 통일'}] 윗단(${(FLAVORS.find(f => f.id === state.topTierFlavor) || FLAVORS[0]).name}) / 아랫단(${(FLAVORS.find(f => f.id === state.bottomTierFlavor) || FLAVORS[0]).name})${state.twoTierFlavor ? ' · ' + state.twoTierFlavor : ''}`
+        ? (() => {
+            const spec = getTwoTierSpec(state.size);
+            const tf = FLAVORS.find(f => f.id === state.topTierFlavor) || FLAVORS[0];
+            const bf = FLAVORS.find(f => f.id === state.bottomTierFlavor) || FLAVORS[0];
+            const tp = tf.prices ? (tf.prices[spec.topKey] || 0) : 0;
+            const bp = bf.prices ? (bf.prices[spec.botKey] || 0) : 0;
+            return `[${state.twoTierSheet === 'rice' ? '쌀찜제누와즈 통일' : '떡 시트 통일'}] 윗단 ${spec.topLabel}(${tf.name}${tp > 0 ? ' +' + won(tp) : ''}) / 아랫단 ${spec.botLabel}(${bf.name}${bp > 0 ? ' +' + won(bp) : ''})${state.twoTierFlavor ? ' · ' + state.twoTierFlavor : ''}`;
+          })()
         : (fl ? fl.name : '-')}`,
       `• 당도/견과류: ${state.sweet} / ${state.nut}`,
       `• 옆면 아이싱: ${state.icing}`,
