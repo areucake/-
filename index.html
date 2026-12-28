@@ -1855,8 +1855,17 @@ details.info-fold[open] > summary .fold-hint::after {
       </div>
       <div class="info-soft-warn" style="margin:0 0 10px;">
         <strong>2단 케이크 필수 안내</strong><br>
-        높이와 안전한 이동을 위해<br>
-        <strong>2단 전용 투명 상자(+8,000원)</strong> 선택이 필수예요.
+        · 높이와 안전한 이동을 위해<br>
+        &nbsp;&nbsp;<strong>2단 전용 투명 상자(+8,000원)</strong> 선택이 필수예요.<br>
+        · <strong>시트는 하나로 통일</strong>해 주세요.<br>
+        &nbsp;&nbsp;(떡은 떡만 / 쌀찜제누와즈는 쌀찜만 선택 가능)
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;">2단 시트 종류 선택 (통일 필수)</div>
+        <div class="chip-row" id="twoTierSheetRow">
+          <button type="button" class="chip" data-sheet="tteok">떡 시트 (설기)</button>
+          <button type="button" class="chip" data-sheet="rice">쌀찜제누와즈 (쌀빵)</button>
+        </div>
       </div>
       <div class="two-col" style="margin-bottom:8px;">
         <div>
@@ -2247,6 +2256,20 @@ details.info-fold[open] > summary .fold-hint::after {
     </div>
 
     <div class="field">
+      <div class="field-label"><span>알러지 체크</span><span class="field-hint">해당 시 체크</span></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);">
+        <label class="check-label" style="margin:0;">
+          <input type="checkbox" id="allergyNutCheck">
+          <span>견과류 알러지 있어요</span>
+        </label>
+        <label class="check-label" style="margin:0;">
+          <input type="checkbox" id="allergyDairyCheck">
+          <span>유제품 알러지 있어요</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
       <label class="check-label">
         <input type="checkbox" id="morningReplyCheck">
         <span><strong>오전 회신 희망</strong><br><span style="font-size:12px;color:var(--muted);">늦은 시간 연락이 불편하시면 체크해 주세요.<br>다음 날 오전에 회신 드릴게요!</span></span>
@@ -2516,6 +2539,7 @@ details.info-fold[open] > summary .fold-hint::after {
     size: null,
     flavorId: 'baekseolgi',
     twoTierFlavor: '',
+    twoTierSheet: 'tteok',
     topTierFlavor: 'baekseolgi',
     bottomTierFlavor: 'baekseolgi',
     sweet: '보통',
@@ -2550,6 +2574,8 @@ details.info-fold[open] > summary .fold-hint::after {
     searchKeyword: '',
     review: '참여할게요',
     etcMemo: '',
+    allergyNut: false,
+    allergyDairy: false,
     morningReply: false,
     agree: false
   };
@@ -2772,17 +2798,49 @@ details.info-fold[open] > summary .fold-hint::after {
     el.style.display = twoTier ? 'none' : '';
     const topSel = document.getElementById('topTierFlavor');
     const botSel = document.getElementById('bottomTierFlavor');
-    if (topSel && botSel && !topSel.dataset.ready) {
-      const opts = FLAVORS.map(f => `<option value="${f.id}">${f.name}${f.id === 'baekseolgi' ? ' (기본)' : ' (추가금 별도)'}</option>`).join('');
-      topSel.innerHTML = opts;
-      botSel.innerHTML = opts;
-      topSel.dataset.ready = '1';
-      botSel.dataset.ready = '1';
-      topSel.addEventListener('change', () => { state.topTierFlavor = topSel.value; renderSummary(); });
-      botSel.addEventListener('change', () => { state.bottomTierFlavor = botSel.value; renderSummary(); });
+    const sheetRow = document.getElementById('twoTierSheetRow');
+    const isRiceId = (id) => String(id || '').startsWith('rice-');
+    const sheetType = state.twoTierSheet || (isRiceId(state.topTierFlavor) ? 'rice' : 'tteok');
+    state.twoTierSheet = sheetType;
+    const filteredFlavors = FLAVORS.filter(f => sheetType === 'rice' ? isRiceId(f.id) : !isRiceId(f.id));
+    if (!filteredFlavors.some(f => f.id === state.topTierFlavor)) state.topTierFlavor = filteredFlavors[0].id;
+    if (!filteredFlavors.some(f => f.id === state.bottomTierFlavor)) state.bottomTierFlavor = filteredFlavors[0].id;
+
+    if (sheetRow && !sheetRow.dataset.ready) {
+      sheetRow.dataset.ready = '1';
+      sheetRow.querySelectorAll('[data-sheet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.twoTierSheet = btn.dataset.sheet;
+          const list = FLAVORS.filter(f => state.twoTierSheet === 'rice' ? isRiceId(f.id) : !isRiceId(f.id));
+          if (!list.some(f => f.id === state.topTierFlavor)) state.topTierFlavor = list[0].id;
+          if (!list.some(f => f.id === state.bottomTierFlavor)) state.bottomTierFlavor = list[0].id;
+          saveState();
+          renderFlavors();
+          renderSummary();
+        });
+      });
     }
-    if (topSel) topSel.value = state.topTierFlavor || 'baekseolgi';
-    if (botSel) botSel.value = state.bottomTierFlavor || 'baekseolgi';
+    if (sheetRow) {
+      sheetRow.querySelectorAll('[data-sheet]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sheet === sheetType);
+      });
+    }
+    if (topSel && botSel) {
+      if (!topSel.dataset.ready) {
+        topSel.dataset.ready = '1';
+        botSel.dataset.ready = '1';
+        topSel.addEventListener('change', () => { state.topTierFlavor = topSel.value; saveState(); renderSummary(); });
+        botSel.addEventListener('change', () => { state.bottomTierFlavor = botSel.value; saveState(); renderSummary(); });
+      }
+      const opts = filteredFlavors.map(f => `<option value="${f.id}">${f.name}${f.id === 'baekseolgi' ? ' (기본)' : ' (추가금 별도)'}</option>`).join('');
+      if (topSel.dataset.sheet !== sheetType) {
+        topSel.innerHTML = opts;
+        botSel.innerHTML = opts;
+        topSel.dataset.sheet = sheetType;
+      }
+      topSel.value = state.topTierFlavor;
+      botSel.value = state.bottomTierFlavor;
+    }
     if (twoTier && state.box !== '2단 투명') {
       state.box = '2단 투명';
     }
@@ -2940,6 +2998,8 @@ details.info-fold[open] > summary .fold-hint::after {
     document.getElementById('visitPath').value = state.visitPath;
     document.getElementById('searchKeyword').value = state.searchKeyword;
     document.getElementById('etcMemo').value = state.etcMemo;
+    document.getElementById('allergyNutCheck').checked = !!state.allergyNut;
+    document.getElementById('allergyDairyCheck').checked = !!state.allergyDairy;
     document.getElementById('morningReplyCheck').checked = !!state.morningReply;
     document.getElementById('agreeCheck').checked = !!state.agree;
   }
@@ -2978,7 +3038,7 @@ details.info-fold[open] > summary .fold-hint::after {
       `• 디자인: ${d ? d.name : '-'}`,
       `• 사이즈: ${state.size || '-'}`,
       `• 맛: ${isTwoTierSelected()
-        ? `윗단(${(FLAVORS.find(f => f.id === state.topTierFlavor) || FLAVORS[0]).name}) / 아랫단(${(FLAVORS.find(f => f.id === state.bottomTierFlavor) || FLAVORS[0]).name})${state.twoTierFlavor ? ' · ' + state.twoTierFlavor : ''}`
+        ? `[${state.twoTierSheet === 'rice' ? '쌀찜제누와즈 통일' : '떡 시트 통일'}] 윗단(${(FLAVORS.find(f => f.id === state.topTierFlavor) || FLAVORS[0]).name}) / 아랫단(${(FLAVORS.find(f => f.id === state.bottomTierFlavor) || FLAVORS[0]).name})${state.twoTierFlavor ? ' · ' + state.twoTierFlavor : ''}`
         : (fl ? fl.name : '-')}`,
       `• 당도/견과류: ${state.sweet} / ${state.nut}`,
       `• 옆면 아이싱: ${state.icing}`,
@@ -3011,6 +3071,10 @@ details.info-fold[open] > summary .fold-hint::after {
     if (state.visitPath) lines.push(`• 방문 경로: ${state.visitPath}${state.searchKeyword ? ' (' + state.searchKeyword + ')' : ''}`);
     lines.push(`• 후기 이벤트: ${state.review}`);
     if (state.etcMemo) lines.push(`• 기타 요청: ${state.etcMemo}`);
+    const allergies = [];
+    if (state.allergyNut) allergies.push('견과류');
+    if (state.allergyDairy) allergies.push('유제품');
+    lines.push(`• 알러지 체크: ${allergies.length ? allergies.join(', ') + ' 알러지 있음' : '없음'}`);
     if (state.morningReply) lines.push(`• 회신 희망 시간: 다음 날 오전 회신 희망`);
     lines.push(
       `• 개인정보·환불규정 동의: ${state.agree ? '동의함' : '미체크'}`,
@@ -3252,6 +3316,17 @@ details.info-fold[open] > summary .fold-hint::after {
   bindText('visitPath', 'visitPath');
   bindText('searchKeyword', 'searchKeyword');
   bindText('etcMemo', 'etcMemo');
+
+  document.getElementById('allergyNutCheck').addEventListener('change', (e) => {
+    state.allergyNut = e.target.checked;
+    saveState();
+    renderSticky();
+  });
+  document.getElementById('allergyDairyCheck').addEventListener('change', (e) => {
+    state.allergyDairy = e.target.checked;
+    saveState();
+    renderSticky();
+  });
 
   document.getElementById('morningReplyCheck').addEventListener('change', (e) => {
     state.morningReply = e.target.checked;
