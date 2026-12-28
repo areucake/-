@@ -3313,7 +3313,7 @@ details.info-fold[open] > summary .fold-hint::after {
     }
     if (state.designMemo) lines.push(`• 디자인 설명: ${state.designMemo}`);
     if (state.colorMemo) lines.push(`• 색감 변경: ${state.colorMemo}`);
-    if (refImages.length > 0) lines.push(`• 참고 사진: ${refImages.length}장 (카카오톡으로 함께 전송 예정)`);
+    if (refImages.length > 0) lines.push(`• 참고 사진: ${refImages.length}장 (주문서와 함께 자동 첨부)`);
     if (state.lottoNum) lines.push(`• 로또 번호: ${state.lottoNum}`);
     if (state.visitPath) lines.push(`• 방문 경로: ${state.visitPath}`);
     if (state.searchKeyword) lines.push(`• 검색어: ${state.searchKeyword}`);
@@ -3449,10 +3449,19 @@ details.info-fold[open] > summary .fold-hint::after {
     if (moneyParts.length) summaryParts.push(`지폐:${moneyParts.join('/')}`);
     if (allergyParts.length) summaryParts.push(`알러지:${allergyParts.join(',')}`);
     if (state.morningReply) summaryParts.push('오전회신희망');
+    const nm = (state.buyerName || state.customerName || '').trim();
+    const ph = (state.buyerPhone || state.phone || '').trim();
+    const ag = (state.buyerAge || state.age || '').trim();
+    const summaryStr = summaryParts.join(' · ');
+    const totalStr = won(total);
+    const rawStr = buildOrderText();
     return {
-      name: (state.buyerName || state.customerName || '').trim(),
-      phone: (state.buyerPhone || state.phone || '').trim(),
-      age: (state.buyerAge || state.age || '').trim(),
+      buyerName: nm,
+      name: nm,
+      buyerPhone: ph,
+      phone: ph,
+      buyerAge: ag,
+      age: ag,
       pickupDate: (state.pickupDate || '').trim(),
       pickupTime: (state.pickupTime || '').trim(),
       delivery: state.delivery || '',
@@ -3463,10 +3472,46 @@ details.info-fold[open] > summary .fold-hint::after {
       box: state.box || '',
       candles: candleParts.join(', ') || '없음',
       lettering: letterParts.join(' / ') || '없음',
-      summary: summaryParts.join(' · '),
-      total: won(total),
-      rawText: buildOrderText()
+      // Apps Script 컬럼 순서: O(상세내역)=total, P(합계금액)=breakdown
+      total: summaryStr,
+      breakdown: totalStr,
+      summary: summaryStr,
+      raw: rawStr,
+      rawText: rawStr
     };
+  }
+
+  function compressImageToDataUrl(file, maxDim, quality) {
+    maxDim = maxDim || 1200;
+    quality = quality || 0.78;
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onerror = () => resolve(null);
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => resolve({ type: file.type || 'image/jpeg', data: reader.result });
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve({ type: 'image/jpeg', data: canvas.toDataURL('image/jpeg', quality) });
+          } catch (e) {
+            resolve({ type: file.type || 'image/jpeg', data: reader.result });
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   // Lightbox helpers
@@ -3996,6 +4041,18 @@ details.info-fold[open] > summary .fold-hint::after {
       st.classList.remove('show');
       try {
         const payload = buildOrderPayload();
+        if (refImages.length > 0) {
+          submitSheetBtn.textContent = `사진 첨부 중... (${refImages.length}장)`;
+          const compressed = [];
+          for (const item of refImages) {
+            if (item.file) {
+              const res = await compressImageToDataUrl(item.file, 1200, 0.78);
+              if (res) compressed.push(res);
+            }
+          }
+          payload.refPhotos = compressed;
+          submitSheetBtn.textContent = '접수 중...';
+        }
         await fetch(SHEETS_ENDPOINT, {
           method: 'POST',
           mode: 'no-cors',
@@ -4003,8 +4060,8 @@ details.info-fold[open] > summary .fold-hint::after {
           body: JSON.stringify(payload)
         });
         submitSheetBtn.textContent = '주문서 접수 완료 ✓';
-        const extraPhotoMsg = refImages.length > 0 ? ` 참고 사진 ${refImages.length}장도 카톡으로 함께 보내주세요!` : '';
-        st.textContent = `주문서가 정상 접수되었어요! 카톡에 “${payload.name || '제출자명'}”만 남겨주세요.${extraPhotoMsg}`;
+        const extraPhotoMsg = refImages.length > 0 ? ` 참고 사진 ${refImages.length}장도 함께 저장되었어요!` : '';
+        st.textContent = `주문서가 정상 접수되었어요! 카톡에 “${payload.buyerName || '제출자명'}”만 남겨주세요.${extraPhotoMsg}`;
         st.classList.add('show');
       } catch (err) {
         submitSheetBtn.disabled = false;
@@ -4041,7 +4098,7 @@ details.info-fold[open] > summary .fold-hint::after {
       for (const f of files) {
         if (refImages.length >= 5) break;
         const url = URL.createObjectURL(f);
-        refImages.push({ name: f.name, url });
+        refImages.push({ name: f.name, url, file: f });
       }
       refInput.value = '';
       renderRefPreviews();
