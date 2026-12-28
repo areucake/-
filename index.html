@@ -1998,7 +1998,7 @@ details.info-fold[open] > summary .fold-hint::after {
     <div class="field">
       <div class="field-label">
         <span>케이크 토퍼</span>
-        <span class="field-hint">공방 토퍼 +5,000원</span>
+        <span class="field-hint">공방 토퍼 +5,000원 (반전케이크 15,000원에는 포함)</span>
       </div>
       <div class="chip-row" id="topperRow"></div>
       <div class="callout" id="topperNotice" style="display:none;">
@@ -2821,9 +2821,15 @@ details.info-fold[open] > summary .fold-hint::after {
     }
 
     const t = TOPPERS.find(x => x.id === state.topper);
+    const dCur = getDesign();
+    const isBanjeonIncluded = state.money === 'banjeon' || (dCur && (dCur.id === 'banjeon-basic' || dCur.id === 'banjeon-plus' || dCur.id === 'miyeokguk'));
     if (t && t.price > 0) {
-      items.push({ label: `토퍼 · ${t.name}`, price: t.price });
-      total += t.price;
+      if (isBanjeonIncluded) {
+        items.push({ label: `토퍼 · ${t.name} (반전케이크 포함)`, price: 0 });
+      } else {
+        items.push({ label: `토퍼 · ${t.name}`, price: t.price });
+        total += t.price;
+      }
     }
 
     const numCount = (state.goldNumDigits || '').replace(/\D/g, '').length;
@@ -3230,7 +3236,8 @@ details.info-fold[open] > summary .fold-hint::after {
       lines.push(`• 지폐 구성: ${moneyText}`);
     }
     if (t && t.id !== 'none') {
-      lines.push(`• 토퍼: ${t.name}`);
+      const isBanjeonTopperIncluded = state.money === 'banjeon' || (d && (d.id === 'banjeon-basic' || d.id === 'banjeon-plus' || d.id === 'miyeokguk'));
+      lines.push(`• 토퍼: ${t.name}${isBanjeonTopperIncluded && t.price > 0 ? ' (반전케이크 포함 · 0원)' : ''}`);
     }
     const digitsClean = (state.goldNumDigits || '').replace(/\D/g, '');
     const numTxt = digitsClean.length ? `${digitsClean.split('').join(', ')} (${digitsClean.length}개)` : '0개';
