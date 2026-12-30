@@ -930,7 +930,8 @@ html, body { line-height: 1.72; }
 .limit-pill { font-size: 14px; padding: 6px 12px; }
 .step-num { font-size: 13px; }
 .step-label { font-size: 13.5px; line-height: 1.35; }
-.info-toggle { font-size: 16px; line-height: 1.4; }
+.info-toggle { font-size: 16px; line-height: 1.4; gap: 8px; }
+.info-toggle > span:first-child { flex: 1; text-align: left; }
 .info-block { font-size: 16.5px; line-height: 1.76; padding: 13px 15px; }
 .info-block strong { font-size: 17px; }
 .sec-head { flex-wrap: wrap; row-gap: 2px; }
@@ -1177,7 +1178,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       <h2 class="sec-title">1. 흑임자 수량</h2>
       <span class="sec-badge">필수 · 1인 최대 5되</span>
     </div>
-    <p class="sec-note">택배비 5,000원(보냉포장)이 포함된 금액이에요.<br>추가 입금은 없어요.</p>
+    <p class="sec-note">택배비 5,000원(보냉포장)이<br>포함된 금액이에요.<br>추가 입금은 없어요.</p>
 
     <div class="qty-grid" id="qtyGrid" role="group" aria-label="흑임자 수량 선택">
       <button type="button" class="qty-card" data-qty="1">
@@ -1518,7 +1519,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     <div class="field">
       <label class="check-label" id="agreeLabel">
         <input type="checkbox" id="agreeCheck">
-        <span><strong style="color:var(--accent);">[필수]</strong> 개인정보 수집·이용에 동의합니다.<br>
+        <span><strong style="color:var(--accent);">[필수]</strong> 개인정보 수집·이용에<br>동의합니다.<br>
         <span style="font-size:12px;color:var(--ink-muted);">수집주체: 아르<br>수집항목: 성함, 연락처,<br>이메일, 주소<br>이용목적: 공구 정보 공유 및<br>안내사항 전달<br>보유기간: 수집일로부터 3년<br>(동의 철회 시 지체없이 파기)</span></span>
       </label>
       <details class="info-soft-card">
