@@ -986,6 +986,7 @@ input[type="text"], input[type="tel"], input[type="email"], input[type="number"]
 .opt-badge { font-size: 13.5px; }
 .opt-link { font-size: 15px; }
 .opt-link-note { font-size: 14px; }
+.fact-pill { font-size: 14.5px; padding: 7px 11px; }
 .callout { font-size: 16.5px; line-height: 1.76; padding: 13px 15px; margin-top: 10px; }
 .check-label { font-size: 16.5px; line-height: 1.68; }
 .check-label span[style] { font-size: 14px !important; line-height: 1.65; }
@@ -1061,6 +1062,15 @@ details.info-soft-card p:last-child { margin-bottom: 0; }
 .opt-points li { position: relative; padding-left: 15px; font-size: 16px; line-height: 1.62; color: var(--ink-sub); word-break: keep-all; overflow-wrap: break-word; }
 .opt-points li::before { content: '•'; position: absolute; left: 2px; top: 0; color: var(--accent); font-weight: 800; }
 .opt-points strong { color: var(--ink); }
+.fact-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fact-pill {
+  display: inline-flex; align-items: center;
+  padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface-soft);
+  color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35;
+  white-space: nowrap; word-break: keep-all;
+}
+.fact-pills-gold .fact-pill { border-color: transparent; background: var(--gold-soft); }
 .opt-detail .opt-points { margin-top: 0; gap: 9px; }
 .opt-detail .opt-points li { font-size: 16.5px; line-height: 1.64; }
 
@@ -1447,10 +1457,12 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     </div>
     <ul class="sec-list">
       <li>공구 참여자 <strong>추가 할인 혜택</strong></li>
-      <li><strong>1월 8일(금)</strong> 강의 공개</li>
-      <li><strong>60일</strong> 동안 시청 가능</li>
       <li>홈페이지 닉네임은<br><strong>입금자명과 동일하게</strong></li>
     </ul>
+    <div class="fact-pills fact-pills-gold">
+      <span class="fact-pill">📅 1월 8일(금) 강의 공개</span>
+      <span class="fact-pill">⏱ 60일 동안 시청 가능</span>
+    </div>
 
     <div class="opt-card" data-class="cz" role="button" tabindex="0" aria-pressed="false">
       <div class="opt-head">
@@ -1467,16 +1479,19 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </div>
       <ul class="opt-points">
         <li>찜기로 만드는 촉촉·쫀득 쌀 케이크</li>
-        <li>총 5차시 · 영상 39:51 · 레시피 노트</li>
-        <li>1월 8일(금) 공개 · 60일 수강</li>
       </ul>
-      <button type="button" class="opt-more-btn" data-more="cz" aria-expanded="false" aria-controls="optDetailCz">펼치기 <span class="opt-more-caret">▾</span></button>
+      <div class="fact-pills">
+        <span class="fact-pill">📅 1월 8일(금) 공개</span>
+        <span class="fact-pill">⏱ 60일 수강</span>
+        <span class="fact-pill">📄 레시피 노트 제공</span>
+      </div>
+      <button type="button" class="opt-more-btn" data-more="cz" aria-expanded="false" aria-controls="optDetailCz">강의 설명 · 후기 펼치기 <span class="opt-more-caret">▾</span></button>
       <div class="opt-detail" id="optDetailCz" hidden>
         <strong class="opt-detail-title">📖 흑임자 쌀찜제누와즈 단품</strong>
         <ul class="opt-points">
           <li>쌀가루·우유·계란 반죽을<br>찜기로 찌는 쌀 케이크</li>
           <li>노글루텐 · 촉촉·쫀득한 식감</li>
-          <li>흑임자밀크 단품 강의 · 총 5차시</li>
+          <li>흑임자밀크 단품 강의</li>
           <li>영상 39:51 · 레시피 노트 제공</li>
           <li>큐브·디저트 판매 메뉴로 좋아요</li>
           <li>1월 8일(금) 공개 · 60일 수강<br>(공구 혜택 30일 → 60일 연장)</li>
@@ -1521,9 +1536,13 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </div>
       <ul class="opt-points">
         <li>4가지 맛을 한 번에 배우는 세트</li>
-        <li>1월 8일(금) 공개 · 60일 수강</li>
       </ul>
-      <button type="button" class="opt-more-btn" data-more="four" aria-expanded="false" aria-controls="optDetailFour">펼치기 <span class="opt-more-caret">▾</span></button>
+      <div class="fact-pills">
+        <span class="fact-pill">📅 1월 8일(금) 공개</span>
+        <span class="fact-pill">⏱ 60일 수강</span>
+        <span class="fact-pill">📄 레시피 노트 제공</span>
+      </div>
+      <button type="button" class="opt-more-btn" data-more="four" aria-expanded="false" aria-controls="optDetailFour">강의 설명 · 후기 펼치기 <span class="opt-more-caret">▾</span></button>
       <div class="opt-detail" id="optDetailFour" hidden>
         <div class="rec">
           <p class="rec-lead">💟 쌀찜제누와즈가 매출 효자품목인 이유!</p>
@@ -1614,10 +1633,13 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </div>
       <ul class="opt-points">
         <li>휘낭시에를 원형으로 구운 쌀디저트</li>
-        <li>18차시 · 강의영상 1시간 15분</li>
-        <li>1월 8일(금) 공개 · 60일 수강</li>
       </ul>
-      <button type="button" class="opt-more-btn" data-more="las" aria-expanded="false" aria-controls="optDetailLas">펼치기 <span class="opt-more-caret">▾</span></button>
+      <div class="fact-pills">
+        <span class="fact-pill">📅 1월 8일(금) 공개</span>
+        <span class="fact-pill">⏱ 60일 수강</span>
+        <span class="fact-pill">📄 레시피 노트 제공</span>
+      </div>
+      <button type="button" class="opt-more-btn" data-more="las" aria-expanded="false" aria-controls="optDetailLas">강의 설명 · 후기 펼치기 <span class="opt-more-caret">▾</span></button>
       <div class="opt-detail" id="optDetailLas" hidden>
         <strong class="opt-detail-title">📖 흑임자 라라셰 단품</strong>
         <ul class="opt-points">
@@ -1625,7 +1647,6 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
           <li>틀 하나면 기존 공방 도구로 시작</li>
           <li>실패 적은 레시피 · 베이킹 초보 OK</li>
           <li>보관성 좋아 답례품·카페 디저트로</li>
-          <li>18차시 · 강의영상 1시간 15분</li>
           <li>1월 8일(금) 공개 · 60일 수강<br>(공구 혜택 30일 → 60일 연장)</li>
         </ul>
         <div class="rec">
@@ -2456,8 +2477,8 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         panel.classList.toggle('open', open);
         panel.hidden = !open;
         moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        const lblOpen = moreBtn.dataset.labelOpen || '펼치기 ';
-        const lblClose = moreBtn.dataset.labelClose || '접기 ';
+        const lblOpen = moreBtn.dataset.labelOpen || '강의 설명 · 후기 펼치기 ';
+        const lblClose = moreBtn.dataset.labelClose || '강의 설명 · 후기 접기 ';
         moreBtn.firstChild.textContent = open ? lblClose : lblOpen;
         const caret = moreBtn.querySelector('.opt-more-caret');
         if (caret) caret.textContent = open ? '▴' : '▾';
