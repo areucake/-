@@ -355,6 +355,7 @@ body {
 .deposit-head { font-size: 17px; font-weight: 800; line-height: 1.45; color: var(--acct-ink); }
 .deposit-note { margin: 6px 0 10px; font-size: 16.5px; font-weight: 600; line-height: 1.6; color: var(--acct-sub); word-break: keep-all; }
 .deposit-note strong { color: var(--acct-ink); font-weight: 800; }
+.deposit-priority { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; line-height: 1.5; color: var(--danger); word-break: keep-all; }
 .deposit-label { background: var(--surface); border-color: var(--acct-border); font-size: 17px; font-weight: 700; color: var(--ink); }
 
 input[type="text"], input[type="tel"], input[type="email"], input[type="number"], textarea, select {
@@ -1949,6 +1950,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     <div class="deposit-box" id="depositBox">
       <div class="deposit-head">입금 완료하셨나요? <span class="req">*</span></div>
       <p class="deposit-note">💸 입금을 <strong>먼저</strong> 완료하신 뒤<br><strong>제출하기</strong>를 눌러 주세요!</p>
+      <p class="deposit-priority">※ 제출자순이 아닌 입금자 우선 선착순입니다.</p>
       <label class="check-label deposit-label" id="depositLabel">
         <input type="checkbox" id="depositCheck">
         <span><strong style="color:var(--accent);">[필수]</strong> 네, 완료했어요</span>
