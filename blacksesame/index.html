@@ -813,6 +813,30 @@ details.info-soft-card p:last-child { margin-bottom: 0; }
 .btn-primary:disabled { opacity: 0.6; }
 .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
 .btn-primary[hidden], .btn-secondary[hidden] { display: none; }
+.done-warning { margin: 0 0 12px; font-size: 15px; line-height: 1.6; }
+.done-hero-title { margin: 0 0 12px; text-align: center; font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1.4; }
+.done-card { border: 1.5px solid var(--line-strong); border-radius: 14px; background: var(--surface-soft); padding: 14px; margin-bottom: 12px; }
+.done-card[hidden] { display: none; }
+.done-card-title { margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.done-card-line { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; }
+.done-card-line strong { color: var(--ink); font-weight: 800; }
+.done-step { margin-top: 10px; }
+.done-step-label { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.done-step-text { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+.done-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.done-link-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 8px 10px; border: 1.5px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--accent); font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.3; word-break: keep-all; }
+.done-link-btn[hidden] { display: none; }
+.done-link-btn:active { transform: scale(0.98); }
+.done-copy-btn { border: 1.5px solid var(--accent); border-radius: 12px; background: var(--accent); color: var(--surface); min-height: 46px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+.done-copy-btn:active { transform: scale(0.98); }
+.done-nick { margin: 10px 0 0; }
+.done-class-when { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.done-class-when .fact-pill { background: var(--surface); }
+.done-card-note { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--danger); line-height: 1.5; word-break: keep-all; }
+.done-class-links { display: grid; gap: 8px; }
+.done-order { margin-top: 14px; }
+.done-order-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); }
+.done-outro { margin: 18px 0 4px; padding-top: 16px; border-top: 1px dashed var(--line-strong); text-align: center; font-size: 17px; line-height: 1.75; font-weight: 700; color: var(--ink); word-break: keep-all; }
 .course-modal-text { margin: 0 0 10px; font-size: 16.5px; line-height: 1.68; font-weight: 700; color: var(--ink); text-align: center; word-break: keep-all; }
 .course-modal-sub { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-sub); text-align: center; word-break: keep-all; }
 
@@ -1995,6 +2019,90 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   </div>
 </div>
 
+<div class="modal-backdrop" id="doneBackdrop" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="modal-sheet done-sheet">
+    <div class="modal-head">
+      <h2 id="doneTitle">주문서 제출 완료</h2>
+      <button type="button" class="close-btn" id="doneCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="callout warn done-warning">
+        ⚠️ <strong>입금 완료를 꼭 다시 확인해 주세요!</strong><br>
+        입금순 선착순으로 진행되기 때문에<br>
+        <strong>입금 미완료 시 자동 취소됩니다.</strong>
+      </div>
+
+      <p class="done-hero-title">🎉 주문서 제출이 완료되었어요!</p>
+
+      <div class="done-card">
+        <p class="done-card-title">✅ 입금 완료 후 꼭 해주세요! (2가지)</p>
+        <div class="done-step">
+          <p class="done-step-label">💬 단톡방 릴레이 참여</p>
+          <a class="done-link-btn" href="https://open.kakao.com/o/gYb4SKQd" target="_blank" rel="noopener">단톡방 바로 가기 &gt;</a>
+        </div>
+        <div class="done-step">
+          <p class="done-step-label">📱 입금 완료 문자 발송</p>
+          <p class="done-step-text">010-4023-9348로<br><strong>입금자명</strong>을 함께 적어 보내주세요.</p>
+          <div class="done-btn-row">
+            <a class="done-link-btn" href="sms:01040239348">문자 보내기</a>
+            <button type="button" class="done-copy-btn" id="copyPhoneBtn">번호 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="done-card">
+        <p class="done-card-title">🎁 흑임자 공구 공통 혜택 챙겨 가세요!</p>
+        <p class="done-card-line"><strong>흑임자설기 + 흑임자 밀크잼 온라인 클래스 무료 제공</strong><br>80,000원 상당 · 전체 제작 과정 영상 + 레시피 PDF</p>
+        <a class="done-link-btn" href="https://www.aoright.shop/course/153" target="_blank" rel="noopener">흑임자 잼 · 설기 강의 신청하러 가기 &gt;</a>
+        <div class="callout warn done-nick">
+          ⚠️ <strong>홈페이지 가입 닉네임은 반드시 입금자명(성함)과 동일하게 입력해 주세요!</strong><br>
+          다르면 수강 승인 확인이 어려울 수 있어요.
+        </div>
+      </div>
+
+      <div class="done-card" id="doneClassCard" hidden>
+        <p class="done-card-title">🎓 신청하신 온라인 클래스 바로 가기</p>
+        <div class="done-class-when">
+          <span class="fact-pill">📅 강의 공개일: 1월 8일(금)</span>
+          <span class="fact-pill">⏱ 공구 혜택 30일 → 60일 수강</span>
+        </div>
+        <p class="done-card-note">⚠️ 홈페이지 닉네임은 입금자명과 동일하게 가입해 주세요!</p>
+        <div class="done-class-links">
+          <a class="done-link-btn" data-done-class="four" href="https://www.aoright.shop/course/80" target="_blank" rel="noopener" hidden>4종 강의 신청하러 가기 &gt;</a>
+          <a class="done-link-btn" data-done-class="cz" href="https://www.aoright.shop/course/103" target="_blank" rel="noopener" hidden>흑임자 단품 강의 신청하러 가기 &gt;</a>
+          <a class="done-link-btn" data-done-class="las" href="https://www.aoright.shop/course/206" target="_blank" rel="noopener" hidden>흑임자 라라셰 신청하러 가기 &gt;</a>
+        </div>
+      </div>
+
+      <div class="done-order">
+        <p class="done-order-title">주문 내역</p>
+        <table class="receipt-table" id="doneReceiptTable"></table>
+        <div class="callout sage" style="margin-bottom:10px;">
+          <strong>입금 금액 안내</strong><br>
+          · 택배비 5,000원(보냉포장)이<br>
+          포함된 금액이에요.<br>
+          · 추가 입금 없이 위 금액 그대로<br>
+          입금해 주세요.<br>
+          (300원 단위 입금 실수 주의!)
+        </div>
+        <div class="order-preview" id="doneOrderPreview"></div>
+      </div>
+
+      <p class="done-outro">
+        소중한 공구 참여 진심으로 감사드려요 :)<br>
+        직접 선별한 국산 햇흑임자로 정성껏 준비해서<br>
+        고소하고 신선하게 보내드릴게요!<br>
+        1월 4일(월) 확정 문자,<br>
+        1월 5일(화) 우체국 택배로 찾아뵐게요 🖤
+      </p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="doneCopyBtn">주문서 복사</button>
+      <a class="btn-secondary" href="https://open.kakao.com/o/gYb4SKQd" target="_blank" rel="noopener">단톡방 열기</a>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <textarea class="clip-helper" id="clipHelper" readonly aria-hidden="true" tabindex="-1"></textarea>
 
@@ -2214,10 +2322,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     }
   }
 
-  function renderReceipt() {
-    const b = calc();
-    const table = $('receiptTable');
-    if (!table) return;
+  function receiptRowsHtml(b) {
     const rows = [];
     if (b.qty > 0) {
       rows.push('<tr><td>흑임자 ' + b.qty + '되<br><span style="font-size:11.5px;color:var(--ink-muted);">원물 ' + won(PRICE.sesameUnit) + ' × ' + b.qty + ' + 택배비 ' + won(PRICE.shipping) + '</span></td><td>' + esc(won(b.sesameAmount)) + '</td></tr>');
@@ -2234,7 +2339,14 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       rows.push('<tr><td>참기름 · 온라인 클래스</td><td>선택 없음</td></tr>');
     }
     rows.push('<tr class="total"><td>총 입금 금액</td><td>' + esc(won(b.total)) + '</td></tr>');
-    table.innerHTML = rows.join('');
+    return rows.join('');
+  }
+
+  function renderReceipt() {
+    const b = calc();
+    const table = $('receiptTable');
+    if (!table) return;
+    table.innerHTML = receiptRowsHtml(b);
     const preview = $('orderTextPreview');
     if (preview) preview.textContent = buildOrderText();
   }
@@ -2711,6 +2823,42 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   if (courseModalBackdrop) courseModalBackdrop.querySelectorAll('[data-course-go]').forEach(function(a) {
     a.addEventListener('click', function() { setTimeout(closeCourseModal, 250); });
   });
+  /* 완료(감사) 화면 */
+  const doneBackdrop = $('doneBackdrop');
+  function renderDoneView() {
+    const b = calc();
+    const table = $('doneReceiptTable');
+    if (table) table.innerHTML = receiptRowsHtml(b);
+    const preview = $('doneOrderPreview');
+    if (preview) preview.textContent = buildOrderText();
+    const card = $('doneClassCard');
+    let any = false;
+    if (doneBackdrop) {
+      doneBackdrop.querySelectorAll('[data-done-class]').forEach(function(a) {
+        const on = !!state.classes[a.getAttribute('data-done-class')];
+        if (on) a.removeAttribute('hidden'); else a.setAttribute('hidden', '');
+        if (on) any = true;
+      });
+    }
+    if (card) card.hidden = !any;
+  }
+  function openDoneView() {
+    if (!doneBackdrop) return;
+    renderDoneView();
+    if (modalBackdrop) modalBackdrop.classList.remove('open');
+    doneBackdrop.classList.add('open');
+  }
+  function closeDoneView() { if (doneBackdrop) doneBackdrop.classList.remove('open'); }
+  const doneCloseBtn = $('doneCloseBtn');
+  if (doneCloseBtn) doneCloseBtn.addEventListener('click', closeDoneView);
+  if (doneBackdrop) doneBackdrop.addEventListener('click', function(e) { if (e.target === doneBackdrop) closeDoneView(); });
+  const copyPhoneBtn = $('copyPhoneBtn');
+  if (copyPhoneBtn) copyPhoneBtn.addEventListener('click', function() { copyText('010-4023-9348', '번호를 복사했어요!'); });
+  const doneCopyBtn = $('doneCopyBtn');
+  if (doneCopyBtn) doneCopyBtn.addEventListener('click', function() {
+    const ok = copyText(buildOrderText(), '');
+    showToast(ok ? '주문서를 복사했어요!' : '길게 눌러 복사해 주세요');
+  });
   const fetClose = $('formErrorCloseBtn');
   if (fetClose) fetClose.addEventListener('click', function() {
     $('formErrorToast').classList.remove('show');
@@ -2728,6 +2876,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       toast.classList.add('show');
     }
     showToast(ok ? '주문서를 복사했어요!' : '길게 눌러 복사해 주세요');
+    if (!IS_WEB) openDoneView();
   });
 
   /* Copy account & amount */
@@ -2762,6 +2911,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
               : '지금은 준비 중(테스트) 링크라 자동 접수가 꺼져 있어요. 위 주문서를 길게 눌러 복사한 뒤 단톡방이나 문자로 보내주세요.';
             st.classList.add('show');
           }
+          openDoneView();
           return;
         }
         submitBtn.disabled = true;
@@ -2807,6 +2957,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
             st.textContent = '주문서가 정상 접수되었어요! 입금 후 단톡방이나 문자로 “' + (payload.name || '입금자명') + '”을 남겨주세요.';
             st.classList.add('show');
           }
+          openDoneView();
         }).catch(function() {
           submitBtn.disabled = false;
           submitBtn.textContent = '주문서 제출하기';
