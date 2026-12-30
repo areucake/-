@@ -3631,9 +3631,10 @@ textarea.invalid-mark {
       if (toast) toast.classList.remove('show');
     });
   }
-  document.addEventListener('input', revalidateOrderLive);
-  document.addEventListener('change', revalidateOrderLive);
-  document.addEventListener('click', revalidateOrderLive);
+  const scheduleOrderRevalidate = () => { setTimeout(revalidateOrderLive, 0); };
+  document.addEventListener('input', scheduleOrderRevalidate);
+  document.addEventListener('change', scheduleOrderRevalidate);
+  document.addEventListener('click', scheduleOrderRevalidate);
 
   function openSummaryModal() {
     if (showOrderErrors(collectOrderErrors(), { focus: true })) return;
