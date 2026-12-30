@@ -1468,10 +1468,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         <li>총 5차시 · 영상 39:51 · 레시피 노트</li>
         <li>1월 8일(금) 공개 · 60일 수강</li>
       </ul>
-      <div class="opt-link-row">
-        <a class="opt-link" href="https://www.aoright.shop/course/103" target="_blank" rel="noopener">강의 소개 보기 ↗</a>
-      </div>
-      <button type="button" class="opt-more-btn" data-more="cz" aria-expanded="false" aria-controls="optDetailCz">📖 강의 설명 · 후기 보기 <span class="opt-more-caret">▾</span></button>
+      <button type="button" class="opt-more-btn" data-more="cz" aria-expanded="false" aria-controls="optDetailCz">펼치기 <span class="opt-more-caret">▾</span></button>
       <div class="opt-detail" id="optDetailCz" hidden>
         <strong class="opt-detail-title">📖 흑임자 쌀찜제누와즈 단품</strong>
         <ul class="opt-points">
@@ -1501,6 +1498,9 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
           </figure>
         </div>
       </div>
+      <div class="opt-link-row">
+        <a class="opt-link" href="https://www.aoright.shop/course/103" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
+      </div>
     </div>
 
     <div class="opt-card" data-class="four" role="button" tabindex="0" aria-pressed="false">
@@ -1520,10 +1520,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         <li>4가지 맛을 한 번에 배우는 세트</li>
         <li>1월 8일(금) 공개 · 60일 수강</li>
       </ul>
-      <div class="opt-link-row">
-        <a class="opt-link" href="https://www.aoright.shop/course/80" target="_blank" rel="noopener">4종 강의 보기 ↗</a>
-      </div>
-      <button type="button" class="opt-more-btn" data-more="four" data-label-open="📖 강의 설명 · 더보기 " data-label-close="📖 강의 설명 · 접기 " aria-expanded="false" aria-controls="optDetailFour">📖 강의 설명 · 더보기 <span class="opt-more-caret">▾</span></button>
+      <button type="button" class="opt-more-btn" data-more="four" aria-expanded="false" aria-controls="optDetailFour">펼치기 <span class="opt-more-caret">▾</span></button>
       <div class="opt-detail" id="optDetailFour" hidden>
         <div class="rec">
           <p class="rec-lead">💟 쌀찜제누와즈가 매출 효자품목인 이유!</p>
@@ -1593,6 +1590,9 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
           </figure>
         </div>
       </div>
+      <div class="opt-link-row">
+        <a class="opt-link" href="https://www.aoright.shop/course/80" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
+      </div>
     </div>
 
     <div class="opt-card" data-class="las" role="button" tabindex="0" aria-pressed="false">
@@ -1613,11 +1613,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         <li>18차시 · 강의영상 1시간 15분</li>
         <li>1월 8일(금) 공개 · 60일 수강</li>
       </ul>
-      <div class="opt-link-row">
-        <a class="opt-link" href="https://www.aoright.shop/course/131" target="_blank" rel="noopener">라라셰 강의 소개 ↗</a>
-        <a class="opt-link" href="https://www.aoright.shop/course/206" target="_blank" rel="noopener">신청 페이지 ↗</a>
-      </div>
-      <button type="button" class="opt-more-btn" data-more="las" aria-expanded="false" aria-controls="optDetailLas">📖 강의 설명 · 후기 보기 <span class="opt-more-caret">▾</span></button>
+      <button type="button" class="opt-more-btn" data-more="las" aria-expanded="false" aria-controls="optDetailLas">펼치기 <span class="opt-more-caret">▾</span></button>
       <div class="opt-detail" id="optDetailLas" hidden>
         <strong class="opt-detail-title">📖 흑임자 라라셰 단품</strong>
         <ul class="opt-points">
@@ -1700,6 +1696,10 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
           </figure>
 
         </div>
+      </div>
+      <div class="opt-link-row">
+        <a class="opt-link" href="https://www.aoright.shop/course/131" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
+        <a class="opt-link" href="https://www.aoright.shop/course/206" target="_blank" rel="noopener">신청 페이지 ↗</a>
       </div>
     </div>
 
@@ -2451,8 +2451,8 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         panel.classList.toggle('open', open);
         panel.hidden = !open;
         moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        const lblOpen = moreBtn.dataset.labelOpen || '📖 강의 설명 · 후기 보기 ';
-        const lblClose = moreBtn.dataset.labelClose || '📖 강의 설명 · 후기 접기 ';
+        const lblOpen = moreBtn.dataset.labelOpen || '펼치기 ';
+        const lblClose = moreBtn.dataset.labelClose || '접기 ';
         moreBtn.firstChild.textContent = open ? lblClose : lblOpen;
         const caret = moreBtn.querySelector('.opt-more-caret');
         if (caret) caret.textContent = open ? '▴' : '▾';
