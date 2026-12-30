@@ -812,6 +812,9 @@ details.info-soft-card p:last-child { margin-bottom: 0; }
 }
 .btn-primary:disabled { opacity: 0.6; }
 .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+.btn-primary[hidden], .btn-secondary[hidden] { display: none; }
+.course-modal-text { margin: 0 0 10px; font-size: 16.5px; line-height: 1.68; font-weight: 700; color: var(--ink); text-align: center; word-break: keep-all; }
+.course-modal-sub { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-sub); text-align: center; word-break: keep-all; }
 
 .copy-toast {
   display: none;
@@ -1562,7 +1565,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </div>
       <div class="opt-link-row">
         <span class="opt-link-note">더 자세한 강의 안내는 홈페이지로 이동해 확인하실 수 있어요.</span>
-        <a class="opt-link" href="https://www.aoright.shop/course/80" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
+        <a class="opt-link opt-link-more" href="https://www.aoright.shop/course/80" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
       </div>
     </div>
 
@@ -1615,7 +1618,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </div>
       <div class="opt-link-row">
         <span class="opt-link-note">더 자세한 강의 안내는 홈페이지로 이동해 확인하실 수 있어요.</span>
-        <a class="opt-link" href="https://www.aoright.shop/course/103" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
+        <a class="opt-link opt-link-more" href="https://www.aoright.shop/course/103" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
       </div>
     </div>
 
@@ -1719,7 +1722,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </div>
       <div class="opt-link-row">
         <span class="opt-link-note">더 자세한 강의 안내는 홈페이지로 이동해 확인하실 수 있어요.</span>
-        <a class="opt-link" href="https://www.aoright.shop/course/131" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
+        <a class="opt-link opt-link-more" href="https://www.aoright.shop/course/131" target="_blank" rel="noopener">강의 자세히 알아보기 ></a>
         <a class="opt-link" href="https://www.aoright.shop/course/206" target="_blank" rel="noopener">신청 페이지 ↗</a>
       </div>
     </div>
@@ -1970,6 +1973,25 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     <div class="modal-actions" id="modalActions">
       <button type="button" class="btn-primary" id="submitSheetBtn">주문서 제출하기</button>
       <button type="button" class="btn-secondary" id="copyOrderBtn">주문서 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="courseModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+  <div class="modal-sheet course-modal-sheet">
+    <div class="modal-head">
+      <h2 id="courseModalTitle">홈페이지로 이동할까요?</h2>
+      <button type="button" class="close-btn" id="courseModalCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="course-modal-text">홈페이지(aoright.shop)로 이동해서<br>강의를 더 자세히 알아볼 수 있어요!</p>
+      <p class="course-modal-sub">새 탭/창으로 열리고, 주문서 작성 내용은 그대로 유지돼요.</p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="courseModalCancelBtn">취소</button>
+      <a class="btn-primary" data-course-go="103" href="https://www.aoright.shop/course/103" target="_blank" rel="noopener" hidden>홈페이지로 이동</a>
+      <a class="btn-primary" data-course-go="80" href="https://www.aoright.shop/course/80" target="_blank" rel="noopener" hidden>홈페이지로 이동</a>
+      <a class="btn-primary" data-course-go="131" href="https://www.aoright.shop/course/131" target="_blank" rel="noopener" hidden>홈페이지로 이동</a>
     </div>
   </div>
 </div>
@@ -2480,9 +2502,17 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       }
       return;
     }
+    // 강의 상세 링크: 카드 선택과 분리 + 이동 안내 팝업
+    const courseLink = e.target.closest('a.opt-link-more');
+    if (courseLink) {
+      e.preventDefault();
+      e.stopPropagation();
+      openCourseModal(courseLink.getAttribute('href'));
+      return;
+    }
     // class card: ignore clicks on the link or inside the lecture detail
-    const classLink = e.target.closest('.opt-link, .opt-detail');
-    if (classLink) return;
+    const classLink = e.target.closest('.opt-link, .opt-link-row, .opt-detail');
+    if (classLink) { e.stopPropagation(); return; }
     const classBtn = e.target.closest('[data-class]');
     if (classBtn) {
       const k = classBtn.dataset.class;
@@ -2661,6 +2691,27 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   const closeModalBtn = $('closeModalBtn');
   if (closeModalBtn) closeModalBtn.addEventListener('click', function() { modalBackdrop.classList.remove('open'); });
   if (modalBackdrop) modalBackdrop.addEventListener('click', function(e) { if (e.target === modalBackdrop) modalBackdrop.classList.remove('open'); });
+  const courseModalBackdrop = $('courseModalBackdrop');
+  function openCourseModal(href) {
+    if (!courseModalBackdrop) return;
+    const goLinks = courseModalBackdrop.querySelectorAll('[data-course-go]');
+    for (let i = 0; i < goLinks.length; i++) {
+      if (goLinks[i].getAttribute('href') === href) goLinks[i].removeAttribute('hidden');
+      else goLinks[i].setAttribute('hidden', '');
+    }
+    courseModalBackdrop.classList.add('open');
+  }
+  function closeCourseModal() { if (courseModalBackdrop) courseModalBackdrop.classList.remove('open'); }
+  const courseModalCloseBtn = $('courseModalCloseBtn');
+  if (courseModalCloseBtn) courseModalCloseBtn.addEventListener('click', closeCourseModal);
+  const courseModalCancelBtn = $('courseModalCancelBtn');
+  if (courseModalCancelBtn) courseModalCancelBtn.addEventListener('click', closeCourseModal);
+  if (courseModalBackdrop) courseModalBackdrop.addEventListener('click', function(e) {
+    if (e.target === courseModalBackdrop) closeCourseModal();
+  });
+  if (courseModalBackdrop) courseModalBackdrop.querySelectorAll('[data-course-go]').forEach(function(a) {
+    a.addEventListener('click', function() { setTimeout(closeCourseModal, 250); });
+  });
   const fetClose = $('formErrorCloseBtn');
   if (fetClose) fetClose.addEventListener('click', function() {
     $('formErrorToast').classList.remove('show');
