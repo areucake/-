@@ -14,7 +14,7 @@
 <meta property="og:description" content="국산 햇흑임자를 방앗간에서 직접 볶고 갈아 만든 흑임자가루 50되 한정 공구. 수량·참기름·온라인 클래스를 고르면 입금 금액이 자동 계산돼요.">
 <meta property="og:url" content="https://areucake.github.io/-/blacksesame/">
 <meta name="theme-color" content="#FAF5EE">
-<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <style>
 :root {
   --bg: #FAF5EE;
@@ -2065,7 +2065,10 @@ details.info-soft-card p:last-child { margin-bottom: 0; }
       const layer = $('postcodeLayer');
       const addrInput = $('addr');
       if (!wrap || !layer) return;
-      if (typeof daum === 'undefined' || !daum.Postcode) {
+      const PostcodeCtor = (typeof kakao !== 'undefined' && kakao.Postcode)
+        ? kakao.Postcode
+        : ((typeof daum !== 'undefined' && daum.Postcode) ? daum.Postcode : null);
+      if (!PostcodeCtor) {
         if (addrInput) {
           addrInput.removeAttribute('readonly');
           addrInput.placeholder = '주소 검색을 불러오지 못해 직접 입력해 주세요';
@@ -2075,7 +2078,7 @@ details.info-soft-card p:last-child { margin-bottom: 0; }
       }
       wrap.style.display = 'block';
       layer.innerHTML = '';
-      new daum.Postcode({
+      new PostcodeCtor({
         oncomplete: function(data) {
           let addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
           if (data.buildingName && addr.indexOf(data.buildingName) === -1) {
