@@ -1280,6 +1280,85 @@ details.info-fold[open] > summary .fold-hint::after {
 }
 .warn-text.show { display: block; }
 
+/* ── 필수 입력 검증 강조 · 오류 안내 ── */
+@keyframes areuInvalidShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.invalid-mark { animation: areuInvalidShake 0.28s ease; }
+input.invalid-mark,
+select.invalid-mark,
+textarea.invalid-mark {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 2px rgba(166, 77, 87, 0.22) !important;
+}
+.chip-row.invalid-mark .chip,
+.list-opts.invalid-mark .list-opt {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 1.5px rgba(166, 77, 87, 0.22);
+}
+.check-label.invalid-mark {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 2px rgba(166, 77, 87, 0.22);
+}
+.section.invalid-mark {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 2px rgba(166, 77, 87, 0.22);
+}
+.field-error-msg {
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.form-error-toast {
+  display: none;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: 696px;
+  margin: 0 auto;
+  background: var(--surface);
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 10px 26px rgba(43, 33, 34, 0.18);
+  text-align: left;
+}
+.form-error-toast.show { display: block; }
+.fet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.fet-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.form-error-toast ul {
+  margin: 0;
+  padding-left: 17px;
+  font-weight: 600;
+}
+.form-error-toast li { margin-top: 1px; }
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -2484,6 +2563,15 @@ details.info-fold[open] > summary .fold-hint::after {
   </section>
 </main>
 
+<!-- 필수 입력 오류 안내 -->
+<div class="form-error-toast" id="formErrorToast" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="fet-head">
+    <span>필수 항목을 확인해 주세요</span>
+    <button type="button" class="fet-close" id="formErrorCloseBtn" aria-label="안내 닫기">✕</button>
+  </div>
+  <ul id="formErrorList"></ul>
+</div>
+
 <!-- Bottom fixed bar -->
 <div class="sticky-bar">
   <div class="sticky-inner">
@@ -3366,67 +3454,190 @@ details.info-fold[open] > summary .fold-hint::after {
     return lines.join('\n');
   }
 
-  function openSummaryModal() {
-    const warn = document.getElementById('formWarn');
-    if (!getDesign() || !state.size) {
-      warn.textContent = '디자인과 사이즈를 먼저 선택해 주세요.';
-      warn.classList.add('show');
-      document.getElementById('sizeSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+  // ── 필수 입력 검증 ──────────────────────────────────────
+  const DELIVERY_OPTIONS = ['직접 방문 픽업', '무인수령', '다마스 퀵 요청'];
+  let orderErrorOpen = false;
+
+  function collectOrderErrors() {
+    const errors = [];
+    const name = String(state.buyerName || '').replace(/\s+/g, '');
+    if (!name) {
+      errors.push({ key: 'buyerName', label: '성함', message: '주문자 성함을 입력해 주세요.', el: document.getElementById('buyerName') });
     }
-    if (state.delivery === '다마스 퀵 요청') {
-      if (!state.quickAddr.trim()) {
-        warn.textContent = '다마스 퀵 배송 주소를 검색해서 입력해 주세요.';
-        warn.classList.add('show');
-        const el = document.getElementById('quickAddr');
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.focus();
-        return;
+    const phoneDigits = String(state.buyerPhone || '').replace(/\D/g, '');
+    if (!phoneDigits) {
+      errors.push({ key: 'buyerPhone', label: '연락처', message: '연락처를 입력해 주세요.', el: document.getElementById('buyerPhone') });
+    } else if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+      errors.push({ key: 'buyerPhone', label: '연락처', message: '연락처를 정확히 입력해 주세요. (숫자 9~11자리, 예: 01012345678)', el: document.getElementById('buyerPhone') });
+    }
+    if (!String(state.buyerAge || '').trim()) {
+      errors.push({ key: 'buyerAge', label: '연령대', message: '연령대를 선택해 주세요.', el: document.getElementById('buyerAge') });
+    }
+    if (!String(state.pickupDate || '').trim()) {
+      errors.push({ key: 'pickupDate', label: '픽업 날짜', message: '픽업 날짜를 선택해 주세요.', el: document.getElementById('pickupDate') });
+    }
+    if (!String(state.pickupTime || '').trim()) {
+      errors.push({ key: 'pickupTime', label: '픽업 시간', message: '픽업 시간을 선택해 주세요.', el: document.getElementById('pickupTime') });
+    }
+    if (DELIVERY_OPTIONS.indexOf(state.delivery) === -1) {
+      errors.push({ key: 'delivery', label: '수령 방법', message: '수령 방법을 선택해 주세요.', el: document.getElementById('deliveryRow'), container: true });
+    } else if (state.delivery === '다마스 퀵 요청') {
+      if (!String(state.quickAddr || '').trim()) {
+        errors.push({ key: 'quickAddr', label: '퀵 주소', message: '다마스 퀵 배송 주소를 검색해서 입력해 주세요.', el: document.getElementById('quickAddr') });
       }
-      if (!(state.quickAddrDetail || '').trim()) {
-        warn.textContent = '상세주소(동·호수·층수 등)를 입력해 주세요.';
-        warn.classList.add('show');
-        const el = document.getElementById('quickAddrDetail');
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.focus();
-        return;
+      if (!String(state.quickAddrDetail || '').trim()) {
+        errors.push({ key: 'quickAddrDetail', label: '상세주소', message: '상세주소(동·호수·층수 등)를 입력해 주세요.', el: document.getElementById('quickAddrDetail') });
       }
     }
-    if (!state.visitPath) {
-      warn.textContent = '방문 경로를 선택해 주세요.';
-      warn.classList.add('show');
-      const el = document.getElementById('visitPath');
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus();
-      return;
+    if (!getDesign()) {
+      errors.push({ key: 'design', label: '디자인', message: '디자인을 선택해 주세요.', el: document.getElementById('designGrid'), container: true, section: true });
     }
-    if (!state.searchKeyword.trim()) {
-      warn.textContent = '검색어를 입력해 주세요. (필수 항목)';
-      warn.classList.add('show');
-      const el = document.getElementById('searchKeyword');
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus();
-      return;
+    if (!state.size) {
+      errors.push({ key: 'size', label: '사이즈(호수)', message: '사이즈(호수)를 선택해 주세요.', el: document.getElementById('sizeGrid'), container: true, section: true });
+    }
+    if (isTwoTierSelected()) {
+      if (!String(state.topTierFlavor || '').trim() || !String(state.bottomTierFlavor || '').trim()) {
+        errors.push({ key: 'flavor', label: '맛', message: '윗단·아랫단 맛을 선택해 주세요.', el: document.getElementById('twoTierFlavorField'), container: true });
+      }
+    } else if (!FLAVORS.some(f => f.id === state.flavorId)) {
+      errors.push({ key: 'flavor', label: '맛', message: '맛을 선택해 주세요.', el: document.getElementById('flavorList'), container: true });
+    }
+    if (!String(state.visitPath || '').trim()) {
+      errors.push({ key: 'visitPath', label: '방문 경로', message: '방문 경로를 선택해 주세요.', el: document.getElementById('visitPath') });
+    }
+    if (!String(state.searchKeyword || '').trim()) {
+      errors.push({ key: 'searchKeyword', label: '검색어', message: '검색어를 입력해 주세요. (필수 항목)', el: document.getElementById('searchKeyword') });
     }
     if (!state.agree) {
-      warn.textContent = '개인정보 수집·이용 및 환불 규정 동의에 체크해 주세요. (필수 항목)';
-      warn.classList.add('show');
-      const el = document.getElementById('agreeCheck');
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus();
-      return;
+      errors.push({ key: 'agree', label: '개인정보·환불규정 동의', message: '개인정보 수집·이용 및 환불 규정 동의에 체크해 주세요. (필수 항목)', el: document.getElementById('agreeCheck'), checkLabel: true });
     }
     const c10 = parseInt(String(state.money10k || '').replace(/\D/g, ''), 10) || 0;
     const c50 = parseInt(String(state.money50k || '').replace(/\D/g, ''), 10) || 0;
     if (c10 + c50 > 20) {
-      warn.textContent = `반전·용돈케이크 지폐는 만원권·오만원권 합계 최대 20장까지 가능해요. (현재 ${c10 + c50}장)`;
-      warn.classList.add('show');
-      const el = document.getElementById('money10k');
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus();
-      return;
+      errors.push({ key: 'money', label: '지폐 수량', message: `반전·용돈케이크 지폐는 만원권·오만원권 합계 최대 20장까지 가능해요. (현재 ${c10 + c50}장)`, el: document.getElementById('money10k') });
     }
-    warn.classList.remove('show');
+    return errors;
+  }
+
+  function getErrorHighlightTarget(err) {
+    if (!err || !err.el) return null;
+    if (err.checkLabel) return err.el.closest('.check-label') || err.el;
+    if (err.section) return err.el.closest('.section') || err.el;
+    return err.el;
+  }
+
+  function getErrorFocusTarget(err) {
+    if (!err || !err.el) return null;
+    if (err.checkLabel) return err.el;
+    if (err.section || err.container) {
+      if (err.el.matches && err.el.matches('input, select, textarea, button')) return err.el;
+      return err.el.querySelector('select, input:not([type="file"]), button') || err.el;
+    }
+    return err.el;
+  }
+
+  function ensureOrderErrorMsg(err) {
+    const msgKey = err.key + '|' + err.message;
+    const existing = Array.from(document.querySelectorAll('.field-error-msg')).find(m => m.dataset.errKey === msgKey);
+    if (existing) { existing.textContent = err.message; return; }
+    const m = document.createElement('p');
+    m.className = 'field-error-msg';
+    m.dataset.errKey = msgKey;
+    m.textContent = err.message;
+    if (err.section && err.el) {
+      err.el.insertAdjacentElement('afterend', m);
+    } else if (err.checkLabel && err.el) {
+      const lbl = err.el.closest('.check-label');
+      if (lbl) lbl.insertAdjacentElement('afterend', m);
+    } else if (err.el) {
+      const host = err.container ? err.el.parentElement : err.el.closest('.field');
+      if (host) host.appendChild(m);
+    }
+  }
+
+  function showOrderErrors(errors, opts) {
+    opts = opts || {};
+    const keep = new Set();
+    errors.forEach(err => {
+      const t = getErrorHighlightTarget(err);
+      if (t) keep.add(t);
+    });
+    document.querySelectorAll('.invalid-mark').forEach(el => {
+      if (!keep.has(el)) el.classList.remove('invalid-mark');
+    });
+    const msgKeys = new Set(errors.map(err => err.key + '|' + err.message));
+    document.querySelectorAll('.field-error-msg').forEach(m => {
+      if (!msgKeys.has(m.dataset.errKey)) m.remove();
+    });
+    errors.forEach(err => {
+      const t = getErrorHighlightTarget(err);
+      if (t && !t.classList.contains('invalid-mark')) t.classList.add('invalid-mark');
+      ensureOrderErrorMsg(err);
+    });
+
+    const toast = document.getElementById('formErrorToast');
+    const list = document.getElementById('formErrorList');
+    if (toast && list) {
+      list.innerHTML = '';
+      errors.forEach(err => {
+        const li = document.createElement('li');
+        li.textContent = err.message;
+        list.appendChild(li);
+      });
+      toast.classList.toggle('show', errors.length > 0);
+    }
+    const warn = document.getElementById('formWarn');
+    if (warn) {
+      warn.textContent = errors.length ? errors[0].message : '';
+      warn.classList.toggle('show', errors.length > 0);
+    }
+
+    if (!errors.length) {
+      orderErrorOpen = false;
+      return false;
+    }
+    orderErrorOpen = true;
+    if (opts.focus !== false) {
+      const first = errors[0];
+      const focusEl = getErrorFocusTarget(first);
+      if (focusEl) {
+        const scrollTarget = (first.section && first.el.closest('.section')) || first.el;
+        if (scrollTarget && scrollTarget.scrollIntoView) {
+          scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        setTimeout(() => {
+          try { focusEl.focus({ preventScroll: true }); }
+          catch (e) { try { focusEl.focus(); } catch (e2) {} }
+        }, 300);
+      }
+    }
+    return true;
+  }
+
+  function clearOrderErrors() {
+    return showOrderErrors([], { focus: false });
+  }
+
+  function revalidateOrderLive() {
+    if (!orderErrorOpen) return;
+    showOrderErrors(collectOrderErrors(), { focus: false });
+  }
+
+  const formErrorCloseBtn = document.getElementById('formErrorCloseBtn');
+  if (formErrorCloseBtn) {
+    formErrorCloseBtn.addEventListener('click', () => {
+      orderErrorOpen = false;
+      const toast = document.getElementById('formErrorToast');
+      if (toast) toast.classList.remove('show');
+    });
+  }
+  document.addEventListener('input', revalidateOrderLive);
+  document.addEventListener('change', revalidateOrderLive);
+  document.addEventListener('click', revalidateOrderLive);
+
+  function openSummaryModal() {
+    if (showOrderErrors(collectOrderErrors(), { focus: true })) return;
+
 
     const { items, total } = calcBreakdown();
     const tbl = document.getElementById('receiptTable');
@@ -4018,6 +4229,8 @@ details.info-fold[open] > summary .fold-hint::after {
   document.getElementById('resetBtn').addEventListener('click', () => {
     state = Object.assign({}, defaultState);
     try { sessionStorage.removeItem('areu_order_draft'); } catch (e) {}
+    orderErrorOpen = false;
+    clearOrderErrors();
     syncInputsFromState();
     renderAll();
   });
@@ -4032,6 +4245,10 @@ details.info-fold[open] > summary .fold-hint::after {
 
   const copyOrderBtnEl = document.getElementById('copyOrderBtn');
   if (copyOrderBtnEl) copyOrderBtnEl.addEventListener('click', () => {
+    if (showOrderErrors(collectOrderErrors(), { focus: true })) {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      return;
+    }
     const preview = document.getElementById('orderTextPreview');
     const txt = buildOrderText();
     let ok = false;
@@ -4065,6 +4282,10 @@ details.info-fold[open] > summary .fold-hint::after {
   if (submitSheetBtn) {
     submitSheetBtn.addEventListener('click', async () => {
       if (submitSheetBtn.disabled) return;
+      if (showOrderErrors(collectOrderErrors(), { focus: true })) {
+        document.getElementById('modalBackdrop').classList.remove('open');
+        return;
+      }
       submitSheetBtn.disabled = true;
       submitSheetBtn.textContent = '접수 중...';
       const st = document.getElementById('submitToast');
