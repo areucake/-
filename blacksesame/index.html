@@ -1070,7 +1070,10 @@ details.info-soft-card p:last-child { margin-bottom: 0; }
   color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35;
   white-space: nowrap; word-break: keep-all;
 }
-.fact-pills-gold .fact-pill { border-color: transparent; background: var(--gold-soft); }
+.fact-pills-gold .fact-pill { border-color: transparent; background: var(--gold-soft); white-space: normal; }
+.fact-pill-hot { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); font-weight: 800; }
+.class-perk-callout { margin-top: 10px; font-weight: 700; }
+.class-perk-callout strong { font-weight: 800; }
 .opt-detail .opt-points { margin-top: 0; gap: 9px; }
 .opt-detail .opt-points li { font-size: 16.5px; line-height: 1.64; }
 
@@ -1461,7 +1464,11 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     </ul>
     <div class="fact-pills fact-pills-gold">
       <span class="fact-pill">📅 1월 8일(금) 강의 공개</span>
-      <span class="fact-pill">⏱ 60일 동안 시청 가능</span>
+      <span class="fact-pill">⏱ 기존 30일 → 공구 참여자 60일 수강 혜택!</span>
+    </div>
+    <div class="callout class-perk-callout">
+      🔥 <strong>공구 기간에만 드리는 특별 혜택!</strong><br>
+      가격 할인 + 수강 기간 <strong>30일 → 60일 (2배)</strong>
     </div>
 
     <div class="opt-card" data-class="cz" role="button" tabindex="0" aria-pressed="false">
@@ -1482,7 +1489,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </ul>
       <div class="fact-pills">
         <span class="fact-pill">📅 1월 8일(금) 공개</span>
-        <span class="fact-pill">⏱ 60일 수강</span>
+        <span class="fact-pill fact-pill-hot">⏱ 30일 → 60일 수강 (공구 한정)</span>
         <span class="fact-pill">📄 레시피 노트 제공</span>
       </div>
       <button type="button" class="opt-more-btn" data-more="cz" aria-expanded="false" aria-controls="optDetailCz">강의 설명 · 후기 펼치기 <span class="opt-more-caret">▾</span></button>
@@ -1539,7 +1546,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </ul>
       <div class="fact-pills">
         <span class="fact-pill">📅 1월 8일(금) 공개</span>
-        <span class="fact-pill">⏱ 60일 수강</span>
+        <span class="fact-pill fact-pill-hot">⏱ 30일 → 60일 수강 (공구 한정)</span>
         <span class="fact-pill">📄 레시피 노트 제공</span>
       </div>
       <button type="button" class="opt-more-btn" data-more="four" aria-expanded="false" aria-controls="optDetailFour">강의 설명 · 후기 펼치기 <span class="opt-more-caret">▾</span></button>
@@ -1636,7 +1643,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       </ul>
       <div class="fact-pills">
         <span class="fact-pill">📅 1월 8일(금) 공개</span>
-        <span class="fact-pill">⏱ 60일 수강</span>
+        <span class="fact-pill fact-pill-hot">⏱ 30일 → 60일 수강 (공구 한정)</span>
         <span class="fact-pill">📄 레시피 노트 제공</span>
       </div>
       <button type="button" class="opt-more-btn" data-more="las" aria-expanded="false" aria-controls="optDetailLas">강의 설명 · 후기 펼치기 <span class="opt-more-caret">▾</span></button>
