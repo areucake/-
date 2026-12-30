@@ -936,7 +936,7 @@ html, body { line-height: 1.72; }
 .info-block strong { font-size: 17px; }
 .sec-head { flex-wrap: wrap; row-gap: 2px; }
 .sec-title { font-size: 22px; }
-.sec-badge { font-size: 14px; }
+.sec-badge { font-size: 14px; margin-left: auto; }
 .sec-note { font-size: 16.5px; line-height: 1.76; }
 .field-label { font-size: 17px; flex-wrap: wrap; gap: 4px 8px; }
 .field-label > span:first-child { white-space: nowrap; }
@@ -1488,16 +1488,18 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     </div>
 
     <div class="field">
-      <div class="field-label"><span>[공구 대기안내] <span class="req">*</span></span><span class="field-hint">하나만 선택</span></div>
+      <div class="field-label"><span>[공구 대기 안내] <span class="req">*</span></span><span class="field-hint">하나만 선택</span></div>
+      <div class="callout" style="margin-top:0;margin-bottom:8px;">
+        50되 한정이라<br>
+        마감되면 이번 차수 신청이<br>
+        어려울 수 있어요.<br>
+        그럴 때 어떻게 도와드릴까요?
+      </div>
       <div class="chip-row" id="waitRow">
-        <button type="button" class="chip" data-wait="wait">대기 해주세요</button>
-        <button type="button" class="chip" data-wait="cancel">취소 및 환불 해주세요</button>
+        <button type="button" class="chip" data-wait="wait">다음 공구까지 대기할게요</button>
+        <button type="button" class="chip" data-wait="cancel">마감 시 취소 및 환불해 주세요</button>
       </div>
       <div class="callout" style="margin-top:8px;">
-        선착순 50되가 마감되면<br>
-        다음 공구 <strong>대기</strong>를 원하시는지,<br>
-        <strong>주문 취소 및 환불</strong>을 원하시는지<br>
-        알려주세요.<br>
         다음 공구는 대기 인원 30명 이상 또는<br>
         약 2개월 후 진행되며,<br>
         농산물 시세에 따라<br>
@@ -1506,9 +1508,9 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     </div>
 
     <div class="field" id="refundField" style="display:none;">
-      <div class="field-label"><span>환불 정보 <span class="req">*</span></span><span class="field-hint">환불 선택 시 작성</span></div>
-      <textarea id="refundInfo" placeholder="성함 / 은행명 / 계좌번호를 남겨주세요.&#10;예) 홍길동 / 국민은행 / 000000-00-000000"></textarea>
-      <div class="field-hint" style="text-align:left;margin-top:4px;">취소·환불을 선택하신 분들만 작성해 주세요.</div>
+      <div class="field-label"><span>환불 계좌 정보 <span class="req">*</span></span><span class="field-hint">취소·환불 선택 시 작성</span></div>
+      <textarea id="refundInfo" placeholder="은행명 · 계좌번호 · 예금주를 적어주세요.&#10;예) 국민은행 / 000000-00-000000 / 홍길동"></textarea>
+      <div class="field-hint" style="text-align:left;margin-top:4px;">마감 시 취소 및 환불을 선택하신 분만 작성해 주세요.</div>
     </div>
 
     <div class="field">
@@ -1995,10 +1997,10 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     lines.push('· 주소: ' + (pcText ? '(' + pcText + ') ' : '') + (String(state.addr || '').trim() + ' ' + String(state.addrDetail || '').trim()).trim());
     lines.push('· 제주도 배송: ' + (isJeju() ? '예 (제주도 · 2되 이상)' : '아니오'));
     lines.push('');
-    lines.push('■ 공구 대기안내');
-    lines.push('· ' + (state.waitChoice === 'cancel' ? '취소 및 환불 해주세요' : '대기 해주세요'));
+    lines.push('■ 공구 대기 안내');
+    lines.push('· ' + (state.waitChoice === 'cancel' ? '마감 시 취소 및 환불해 주세요' : '다음 공구까지 대기할게요'));
     if (state.waitChoice === 'cancel') {
-      lines.push('· 환불 정보: ' + String(state.refundInfo || '').trim().replace(/\n/g, ' / '));
+      lines.push('· 환불 계좌: ' + String(state.refundInfo || '').trim().replace(/\n/g, ' / '));
     }
     if (String(state.etc || '').trim()) {
       lines.push('');
@@ -2056,10 +2058,10 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       errs.push({ msg: '제주도 배송 여부를 선택해 주세요', mark: 'jeju', focus: 'secInfo' });
     }
     if (!state.waitChoice) {
-      errs.push({ msg: '대기 / 취소·환불 의사를 선택해 주세요', mark: 'wait', focus: 'secInfo' });
+      errs.push({ msg: '공구 대기 안내를 선택해 주세요 (대기 / 취소·환불)', mark: 'wait', focus: 'secInfo' });
     }
     if (state.waitChoice === 'cancel' && !String(state.refundInfo || '').trim()) {
-      errs.push({ msg: '환불받으실 성함 · 은행명 · 계좌번호를 입력해 주세요', mark: 'refundInfo', focus: 'refundInfo' });
+      errs.push({ msg: '환불받으실 은행명 · 계좌번호 · 예금주를 입력해 주세요', mark: 'refundInfo', focus: 'refundInfo' });
     }
     if (!state.agree) {
       errs.push({ msg: '개인정보 수집·이용에 동의해 주세요', mark: 'agree', focus: 'agreeCheck' });
@@ -2446,7 +2448,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
           classAmount: b.classAmount,
           total: b.total,
           totalText: won(b.total),
-          waitChoice: state.waitChoice === 'cancel' ? '취소 및 환불 해주세요' : '대기 해주세요',
+          waitChoice: state.waitChoice === 'cancel' ? '마감 시 취소 및 환불해 주세요' : '다음 공구까지 대기할게요',
           refundInfo: state.waitChoice === 'cancel' ? String(state.refundInfo || '').trim() : '',
           etc: String(state.etc || '').trim(),
           orderText: buildOrderText()
