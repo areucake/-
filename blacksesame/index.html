@@ -232,8 +232,17 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   cursor: pointer;
   min-height: 44px;
+}
+.info-toggle-label { font-size: 14.5px; font-weight: 700; color: var(--ink); text-align: left; line-height: 1.4; word-break: keep-all; }
+.info-toggle-chip {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface-soft);
+  color: var(--accent); font-size: 14px; font-weight: 700; line-height: 1.35; white-space: nowrap;
 }
 .info-panel { display: none; margin-top: 10px; }
 .info-panel.open { display: block; }
@@ -1212,8 +1221,8 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     </div>
 
     <button type="button" class="info-toggle" id="infoToggle" aria-expanded="false">
-      <span>신청 기간 · 확정/출고 일정<br>배송 · 보관 안내</span>
-      <span id="infoArrow">▾</span>
+      <span class="info-toggle-label">📅 일정 · 배송 · 보관 안내</span>
+      <span class="info-toggle-chip" id="infoArrow">펼치기 ▾</span>
     </button>
     <div class="info-panel" id="infoPanel">
       <div class="info-grid">
@@ -2753,7 +2762,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     infoToggle.addEventListener('click', function() {
       const panel = $('infoPanel');
       const open = panel.classList.toggle('open');
-      $('infoArrow').textContent = open ? '▴' : '▾';
+      $('infoArrow').textContent = open ? '접기 ▴' : '펼치기 ▾';
       infoToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
