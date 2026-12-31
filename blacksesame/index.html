@@ -2263,7 +2263,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   const IS_WEB = true;
   // 28차 전환 시 아래 SUBMIT_ENDPOINT에 Apps Script 웹앱 URL을 넣으면 주문서 제출이 자동 접수돼요.
   // 비어 있으면 '안전(준비 중) 모드' — 어떤 곳으로도 전송하지 않고 주문서 복사만 안내합니다.
-  const SUBMIT_ENDPOINT = '';
+  const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycby6m0agfXPek-2FCLi_DIlPkrJGO6VRfOAgd0Kg8kJ6GAg7oXmq6cwIFshczlYO7b5M5g/exec';
 
   const PRICE = {
     sesameUnit: 60300,
@@ -3111,12 +3111,27 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
           etc: String(state.etc || '').trim(),
           orderText: buildOrderText()
         };
+        const st0 = $('submitToast');
+        if (st0) st0.classList.remove('show');
+        const ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const tm = ac ? setTimeout(function() { try { ac.abort(); } catch (e) {} }, 30000) : null;
         fetch(SUBMIT_ENDPOINT, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: ac ? ac.signal : undefined
+        }).then(function(res) {
+          return res.text().then(function(txt) {
+            let data = null;
+            try { data = JSON.parse(txt); } catch (e) {}
+            if (!res.ok || !data || data.ok !== true) {
+              throw new Error('접수 실패' + (data && data.error ? ' (' + data.error + ')' : ''));
+            }
+            return data;
+          });
         }).then(function() {
+          if (tm) clearTimeout(tm);
+          submitBtn.disabled = true;
           submitBtn.textContent = '주문서 접수 완료 ✓';
           const st = $('submitToast');
           if (st) {
@@ -3124,12 +3139,16 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
             st.classList.add('show');
           }
           openDoneView();
-        }).catch(function() {
+        }).catch(function(err) {
+          if (tm) clearTimeout(tm);
           submitBtn.disabled = false;
           submitBtn.textContent = '주문서 제출하기';
           const st = $('submitToast');
           if (st) {
-            st.textContent = '전송에 실패했어요. [주문서 복사] 후 단톡방이나 문자로 보내주세요.';
+            let detail = '';
+            if (err && err.name === 'AbortError') detail = ' (응답 시간 초과)';
+            else if (err && err.message && err.message.indexOf('접수 실패') === 0) detail = ' — ' + err.message;
+            st.textContent = '접수에 실패했어요' + detail + '. 아직 접수되지 않았으니 잠시 후 다시 [주문서 제출하기]를 누르시거나, [주문서 복사] 후 단톡방이나 문자로 보내주세요.';
             st.classList.add('show');
           }
         });
