@@ -756,13 +756,15 @@
     $all('.field.invalid', form).forEach(clearField);
     hideAlert();
   }
-  function showAlert(msg) {
+  function showAlert(msg, kind) {
     formAlert.textContent = msg;
     formAlert.hidden = false;
+    formAlert.dataset.kind = kind || '';
   }
   function hideAlert() {
     formAlert.hidden = true;
     formAlert.textContent = '';
+    formAlert.dataset.kind = '';
   }
 
   /* ── 공개 이름 방식에 따라 닉네임 안내 전환 ── */
@@ -795,10 +797,12 @@
     if (e.target && e.target.name === 'revenue') syncRevenueCustom();
     const f = fieldOf(e.target);
     if (f) clearField(f);
+    if (formAlert.dataset.kind === 'validation') hideAlert();
   });
   form.addEventListener('input', function (e) {
     const f = fieldOf(e.target);
     if (f) clearField(f);
+    if (formAlert.dataset.kind === 'validation') hideAlert();
   });
 
   syncPublic();
@@ -985,7 +989,7 @@
         seen.push(er.field);
         setError(er.field, er.msg);
       });
-      showAlert('아직 확인이 필요한 항목이 ' + seen.length + '개 있어요. 아래 표시된 곳을 확인해 주세요.');
+      showAlert('아직 확인이 필요한 항목이 ' + seen.length + '개 있어요. 아래 표시된 곳을 확인해 주세요.', 'validation');
       const first = errors[0];
       const target = first.input || first.field;
       if (target && target.scrollIntoView) {
