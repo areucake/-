@@ -2264,6 +2264,8 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   // 28차 전환 시 아래 SUBMIT_ENDPOINT에 Apps Script 웹앱 URL을 넣으면 주문서 제출이 자동 접수돼요.
   // 비어 있으면 '안전(준비 중) 모드' — 어떤 곳으로도 전송하지 않고 주문서 복사만 안내합니다.
   const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycby6m0agfXPek-2FCLi_DIlPkrJGO6VRfOAgd0Kg8kJ6GAg7oXmq6cwIFshczlYO7b5M5g/exec';
+  // 자동 접수가 켜져 있으면 '준비 중(테스트) 링크' 안내 문구를 숨깁니다.
+  (function() { var _sm = document.getElementById('safeModeNote'); if (_sm && SUBMIT_ENDPOINT) _sm.style.display = 'none'; })();
 
   const PRICE = {
     sesameUnit: 60300,
