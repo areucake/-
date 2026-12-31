@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>러키영 무엇이든 물어보세요 신청서</title>
+<meta name="description" content="러키영 고민상담소 — 무엇이든 물어보세요 사연 신청서">
+<meta name="theme-color" content="#FAF6EF">
+<meta property="og:title" content="🎙️ 러키영 고민상담소 — 무엇이든 물어보세요 사연 신청서">
+<meta property="og:description" content="공방 운영의 고민, 편하게 들려주세요. 유튜브·릴스 콘텐츠로 답해드려요.">
+<style>
+  :root {
+    --bg: #FAF6EF;
+    --paper: #FFFFFF;
+    --cream: #F6EEE1;
+    --ink: #2A2420;
+    --ink-soft: #6A6056;
+    --line: #E7DBC9;
+    --gold: #B5832F;
+    --gold-deep: #8A6220;
+    --gold-soft: #FBF1DE;
+    --sage: #5F7A57;
+    --sage-soft: #EDF3EA;
+    --error: #B23A26;
+    --error-soft: #FCEDEA;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 50% -140px, #FBEFD8 0%, rgba(251,239,216,0) 62%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.01em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 26px 18px calc(48px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 700px) {
+    .wrap { padding-top: 44px; }
+  }
+
+  /* ── 헤더 ── */
+  .hero { text-align: center; padding: 8px 0 18px; }
+  .show-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--gold-deep);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 29px;
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .h1-sub {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 25px;
+    color: var(--gold-deep);
+  }
+  .hero .lead {
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  /* ── 사전 고지 박스 ── */
+  .notice {
+    margin: 0 0 18px;
+    padding: 18px 18px 16px;
+    border-radius: 20px;
+    background: var(--gold-soft);
+    border: 1.5px solid #ECD9B4;
+  }
+  .notice h2 {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notice p {
+    margin: 0 0 9px;
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: #4A3D2A;
+  }
+  .notice p:last-child { margin-bottom: 0; }
+  .notice strong { color: #33281A; font-weight: 700; }
+
+  /* ── 폼 카드 ── */
+  form { display: block; }
+  .card {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 16px 8px;
+    margin: 0 0 14px;
+    box-shadow: 0 1px 0 rgba(90, 70, 40, 0.03);
+  }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    letter-spacing: 0;
+  }
+  .sec-title::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex: 0 0 auto;
+  }
+  .field { margin: 0 0 22px; }
+  .q {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .q .badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    vertical-align: 2px;
+    letter-spacing: 0;
+  }
+  .badge.req { background: var(--gold-soft); color: var(--gold-deep); border: 1px solid #E7D2A8; }
+  .badge.opt { background: #F2F0EC; color: #7B7368; border: 1px solid #E3DED5; }
+  .badge.priv { background: var(--sage-soft); color: var(--sage); border: 1px solid #D3E0CD; }
+  .hint {
+    margin: 7px 2px 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .err {
+    margin: 7px 2px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--error);
+  }
+
+  .inp {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 14px 15px;
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+    word-break: keep-all;
+  }
+  textarea.inp { min-height: 150px; resize: vertical; }
+  .inp::placeholder { color: #B7AD9E; }
+  .inp:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(181, 131, 47, 0.16);
+  }
+
+  /* ── 선택 카드 (라디오) ── */
+  .choices { display: grid; gap: 9px; }
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    cursor: pointer;
+    min-height: 58px;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice-main { flex: 1 1 auto; min-width: 0; }
+  .choice-title {
+    display: block;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .choice-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .choice-mark {
+    flex: 0 0 auto;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #CFC4B2;
+    background: #fff;
+    position: relative;
+  }
+  .choice input:checked ~ .choice-main .choice-title { color: var(--gold-deep); }
+  .choice input:checked ~ .choice-mark { border-color: var(--gold); background: var(--gold); }
+  .choice input:checked ~ .choice-mark::after {
+    content: "";
+    position: absolute; inset: 6px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .choice:has(input:checked) { border-color: var(--gold); background: #FFF9ED; }
+  .choice input:focus-visible ~ .choice-mark { box-shadow: 0 0 0 3px rgba(181, 131, 47, 0.25); }
+  .choice:active { background: #FAF3E6; }
+
+  .sub-field { margin-top: 12px; }
+  .q-sm {
+    display: block;
+    margin: 0 0 7px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-sm .badge { margin-left: 4px; }
+
+  /* ── 칩 ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #4D443B;
+    cursor: pointer;
+    transition: border-color .12s ease, background .12s ease;
+    word-break: keep-all;
+  }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip input:focus-visible ~ span { text-decoration: underline; }
+  .chip:has(input:checked) {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    font-weight: 700;
+  }
+  .chip:active { background: #FAF3E6; }
+
+  /* ── 동의 체크박스 ── */
+  .agrees { display: grid; gap: 10px; }
+  .agree {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    cursor: pointer;
+    min-height: 56px;
+  }
+  .agree input { position: absolute; opacity: 0; pointer-events: none; }
+  .agree-box {
+    flex: 0 0 auto;
+    width: 23px; height: 23px;
+    margin-top: 1px;
+    border-radius: 7px;
+    border: 1.5px solid #CFC4B2;
+    background: #fff;
+    position: relative;
+  }
+  .agree input:checked ~ .agree-box { border-color: var(--gold); background: var(--gold); }
+  .agree input:checked ~ .agree-box::after {
+    content: "";
+    position: absolute;
+    left: 7px; top: 3px;
+    width: 6px; height: 11px;
+    border: solid #fff;
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg);
+  }
+  .agree:has(input:checked) { border-color: #E2C896; background: #FFFBF2; }
+  .agree input:focus-visible ~ .agree-box { box-shadow: 0 0 0 3px rgba(181, 131, 47, 0.25); }
+  .agree-text { flex: 1 1 auto; min-width: 0; }
+  .agree-title {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .agree-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* ── 오류 배너 ── */
+  .alert {
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--error-soft);
+    border: 1.5px solid #EFC4BA;
+    color: #8F2D1D;
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+  .field.invalid .inp,
+  .field.invalid .choice,
+  .field.invalid .agree { border-color: #E0A091; }
+  .field.invalid > .q { color: var(--error); }
+
+  /* ── 제출 버튼 ── */
+  .submit-wrap { margin: 20px 0 4px; }
+  .submit-btn {
+    display: block;
+    width: 100%;
+    min-height: 58px;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #C0923D 0%, #AD7C2A 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(173, 124, 42, 0.26);
+    transition: transform .08s ease, opacity .12s ease;
+  }
+  .submit-btn:active { transform: translateY(1px); }
+  .submit-btn:disabled { opacity: .62; cursor: default; box-shadow: none; }
+  .form-foot {
+    margin: 12px 4px 0;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ── 완료 화면 ── */
+  .done {
+    margin-top: 6px;
+    padding: 28px 18px 24px;
+    border-radius: 24px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    text-align: center;
+  }
+  .done-mark {
+    width: 64px; height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .done h2 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .done-lead {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+  .done-strong {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    background: var(--sage-soft);
+    color: #3F5A38;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .summary {
+    text-align: left;
+    padding: 16px 15px;
+    border-radius: 18px;
+    background: #FBF8F3;
+    border: 1.5px solid #EFE5D5;
+  }
+  .summary h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold-deep);
+  }
+  .summary dl { margin: 0; display: grid; gap: 9px; }
+  .summary .row { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.5; }
+  .summary dt { flex: 0 0 92px; color: var(--ink-soft); margin: 0; }
+  .summary dd { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 600; color: var(--ink); }
+  .done-foot {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+  .done-again {
+    margin-top: 18px;
+    min-height: 48px;
+    padding: 11px 20px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ══════ 신청서 화면 ══════ -->
+  <div id="formView">
+    <header class="hero">
+      <p class="show-name">🎙️ 러키영 고민상담소</p>
+      <h1>무엇이든 물어보세요<br><span class="h1-sub">사연 신청서</span></h1>
+      <p class="lead">공방을 운영하며 생기는 고민,<br>혼자 끙끙 앓지 말고<br>편하게 들려주세요 ◡̈</p>
+    </header>
+
+    <section class="notice" aria-labelledby="noticeTitle">
+      <h2 id="noticeTitle">📌 신청 전에 꼭 읽어 주세요</h2>
+      <p>모든 질문에 다 답해드리긴 어렵고,<br><strong>답변 가능한 범위와<br>직접 경험한 내용 안에서</strong><br>선정해 답변드려요.</p>
+      <p><strong>개별 회신은 드리지 않으며</strong>,<br>유튜브·릴스 콘텐츠를 통해 공유돼요.</p>
+      <p><strong>이름 · 이메일 등 개인정보는<br>절대 공개되지 않아요.</strong></p>
+    </section>
+
+    <div id="formAlert" class="alert" role="alert" hidden></div>
+
+    <form id="askForm" novalidate autocomplete="on">
+
+      <!-- 1. 기본 정보 -->
+      <section class="card">
+        <h2 class="sec-title">기본 정보</h2>
+
+        <div class="field" id="f-name">
+          <label class="q" for="name">이름 <span class="badge req">필수</span> <span class="badge priv">비공개</span></label>
+          <input class="inp" id="name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="예: 박가영">
+          <p class="hint">영상에는 공개되지 않아요.</p>
+          <p class="err" hidden></p>
+        </div>
+
+        <div class="field" id="f-public">
+          <span class="q" id="publicLabel">사연 소개 시 공개할 이름 <span class="badge req">필수</span></span>
+          <p class="hint" style="margin-top:-2px;margin-bottom:10px;">사연을 소개할 때 영상에 보여질 이름이에요.<br>익명도, 공방 이름도 모두 괜찮아요!</p>
+          <div class="choices" role="radiogroup" aria-labelledby="publicLabel">
+            <label class="choice">
+              <input type="radio" name="publicType" value="nickname" checked>
+              <span class="choice-main">
+                <span class="choice-title">익명(닉네임)으로<br>소개해 주세요</span>
+                <span class="choice-sub">닉네임을 직접 정해 주세요</span>
+              </span>
+              <span class="choice-mark" aria-hidden="true"></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="publicType" value="shop">
+              <span class="choice-main">
+                <span class="choice-title">공방 이름 공개해도 괜찮아요</span>
+                <span class="choice-sub">공방 이름으로 소개해 드려요</span>
+              </span>
+              <span class="choice-mark" aria-hidden="true"></span>
+            </label>
+          </div>
+          <div class="sub-field">
+            <label class="q-sm" for="nickname">공개 닉네임 <span class="badge req" id="nickReq">필수</span><span class="badge opt" id="nickOpt" hidden>선택</span></label>
+            <input class="inp" id="nickname" name="nickname" type="text" maxlength="20" autocomplete="off" placeholder="예: 수성동 떡순이">
+            <p class="hint" id="nickHint">영상에 이 닉네임으로 소개돼요.</p>
+            <p class="err" hidden></p>
+          </div>
+        </div>
+
+        <div class="field" id="f-email">
+          <label class="q" for="email">이메일 <span class="badge req">필수</span> <span class="badge priv">비공개</span></label>
+          <input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="예: name@example.com">
+          <p class="hint">사연 관련 소통이 필요할 때만 사용해요.<br>영상에는 공개되지 않아요.</p>
+          <p class="err" hidden></p>
+        </div>
+      </section>
+
+      <!-- 2. 공방 정보 -->
+      <section class="card">
+        <h2 class="sec-title">공방 정보</h2>
+
+        <div class="field" id="f-shopName">
+          <label class="q" for="shopName">공방 이름 <span class="badge req">필수</span></label>
+          <input class="inp" id="shopName" name="shopName" type="text" maxlength="40" autocomplete="organization" placeholder="예: 아르케이크">
+          <p class="hint">아직 창업 전이라면 <strong>'창업 준비중'</strong>이라고<br>적어 주세요.</p>
+          <p class="err" hidden></p>
+        </div>
+
+        <div class="field" id="f-industry">
+          <span class="q" id="industryLabel">업종 <span class="badge req">필수</span></span>
+          <div class="chips" role="radiogroup" aria-labelledby="industryLabel">
+            <label class="chip"><input type="radio" name="industry" value="떡케이크"><span>떡케이크</span></label>
+            <label class="chip"><input type="radio" name="industry" value="베이커리·디저트"><span>베이커리·디저트</span></label>
+            <label class="chip"><input type="radio" name="industry" value="플라워·식물"><span>플라워·식물</span></label>
+            <label class="chip"><input type="radio" name="industry" value="공예·클래스"><span>공예·클래스</span></label>
+            <label class="chip"><input type="radio" name="industry" value="뷰티·기타 공방"><span>뷰티·기타 공방</span></label>
+            <label class="chip"><input type="radio" name="industry" value="직접 입력"><span>직접 입력</span></label>
+          </div>
+          <div class="sub-field" id="industryCustomWrap" hidden>
+            <label class="q-sm" for="industryCustom">업종 직접 입력</label>
+            <input class="inp" id="industryCustom" name="industryCustom" type="text" maxlength="30" autocomplete="off" placeholder="예: 떡·한과, 도자기 공방">
+          </div>
+          <p class="err" hidden></p>
+        </div>
+
+        <div class="field" id="f-stage">
+          <span class="q" id="stageLabel">창업 여부 및 연차 <span class="badge req">필수</span></span>
+          <div class="chips" role="radiogroup" aria-labelledby="stageLabel">
+            <label class="chip"><input type="radio" name="stage" value="창업 예정 (준비중)"><span>창업 예정 (준비중)</span></label>
+            <label class="chip"><input type="radio" name="stage" value="1년 미만"><span>1년 미만</span></label>
+            <label class="chip"><input type="radio" name="stage" value="1~3년"><span>1~3년</span></label>
+            <label class="chip"><input type="radio" name="stage" value="3~5년"><span>3~5년</span></label>
+            <label class="chip"><input type="radio" name="stage" value="5년 이상"><span>5년 이상</span></label>
+          </div>
+          <p class="err" hidden></p>
+        </div>
+
+        <div class="field" id="f-revenue">
+          <span class="q" id="revenueLabel">목표 매출 <span class="badge opt">선택</span></span>
+          <div class="chips" role="radiogroup" aria-labelledby="revenueLabel">
+            <label class="chip"><input type="radio" name="revenue" value="월 300만 원 미만"><span>월 300만 원 미만</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="월 300~500만 원"><span>월 300~500만 원</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="월 500~1,000만 원"><span>월 500~1,000만 원</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="월 1,000만 원 이상"><span>월 1,000만 원 이상</span></label>
+            <label class="chip"><input type="radio" name="revenue" value="직접 입력"><span>직접 입력</span></label>
+          </div>
+          <div class="sub-field" id="revenueCustomWrap" hidden>
+            <label class="q-sm" for="revenueCustom">목표 매출 직접 입력</label>
+            <input class="inp" id="revenueCustom" name="revenueCustom" type="text" maxlength="30" autocomplete="off" placeholder="예: 월 700만 원, 1년 뒤 1억">
+          </div>
+          <p class="err" hidden></p>
+        </div>
+      </section>
+
+      <!-- 3. 고민 이야기 -->
+      <section class="card">
+        <h2 class="sec-title">고민 이야기</h2>
+
+        <div class="field" id="f-categories">
+          <span class="q" id="categoriesLabel">현재 고민 카테고리 <span class="badge req">필수</span> <span class="badge opt">복수 선택 가능</span></span>
+          <div class="chips" role="group" aria-labelledby="categoriesLabel">
+            <label class="chip"><input type="checkbox" name="categories" value="마케팅·홍보·인스타"><span>마케팅·홍보·인스타</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="매출·가격·수익화"><span>매출·가격·수익화</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="창업 준비·시작"><span>창업 준비·시작</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="메뉴·레시피·상품"><span>메뉴·레시피·상품</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="고객 응대·예약"><span>고객 응대·예약</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="수업·공방 운영"><span>수업·공방 운영</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="멘탈·시간관리"><span>멘탈·시간관리</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="유튜브·콘텐츠·브랜딩"><span>유튜브·콘텐츠·브랜딩</span></label>
+            <label class="chip"><input type="checkbox" name="categories" value="기타"><span>기타</span></label>
+          </div>
+          <p class="err" hidden></p>
+        </div>
+
+        <div class="field" id="f-concern">
+          <label class="q" for="concern">정확한 고민 내용 <span class="badge req">필수</span></label>
+          <p class="hint" style="margin-top:-2px;margin-bottom:9px;">지금 상황과 겪고 있는 고민을<br><strong>구체적으로</strong> 적어 주세요.<br>구체적일수록 사연으로 다루기 좋아요!</p>
+          <textarea class="inp" id="concern" name="concern" maxlength="2000" placeholder="예: 인스타를 3개월째 하고 있는데 팔로워가 300명에서 멈춰 있어요. 릴스는 어떤 걸 올려야 할지, 주문은 어떻게 받아야 할지 막막해요."></textarea>
+          <p class="err" hidden></p>
+        </div>
+      </section>
+
+      <!-- 4. 비공개 희망 항목 -->
+      <section class="card">
+        <h2 class="sec-title">비공개 희망 항목</h2>
+
+        <div class="field" id="f-private">
+          <span class="q" id="privateLabel">영상에 공개하고 싶지 않은 항목 <span class="badge opt">선택</span></span>
+          <p class="hint" style="margin-top:-2px;margin-bottom:10px;">체크한 항목은 영상에서 빼고 다뤄드려요.<br>편하게 체크해 주세요!</p>
+          <div class="chips" role="group" aria-labelledby="privateLabel">
+            <label class="chip"><input type="checkbox" name="privateFields" value="공방 이름"><span>공방 이름</span></label>
+            <label class="chip"><input type="checkbox" name="privateFields" value="업종"><span>업종</span></label>
+            <label class="chip"><input type="checkbox" name="privateFields" value="연차"><span>연차</span></label>
+            <label class="chip"><input type="checkbox" name="privateFields" value="목표 매출"><span>목표 매출</span></label>
+            <label class="chip"><input type="checkbox" name="privateFields" value="지역·동네 등 특정 정보"><span>지역·동네 등 특정 정보</span></label>
+            <label class="chip"><input type="checkbox" name="privateFields" value="기타 (아래 서술)"><span>기타 (아래 서술)</span></label>
+          </div>
+          <div class="sub-field">
+            <label class="q-sm" for="privateNote">영상에서 빼주었으면 하는 표현·정보 <span class="badge opt">선택</span></label>
+            <textarea class="inp" id="privateNote" name="privateNote" maxlength="500" style="min-height:96px;" placeholder="예: '수성구'라는 지역은 빼주세요. 공방 이름은 나오지 않게 해주세요."></textarea>
+            <p class="hint">영상에서 꼭 빼주었으면 하는<br>표현이나 정보가 있다면<br>편하게 적어 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 동의 -->
+      <section class="card">
+        <h2 class="sec-title">동의해 주세요</h2>
+        <div class="field" id="f-agree">
+          <div class="agrees">
+            <label class="agree">
+              <input type="checkbox" id="consentPrivacy" name="consentPrivacy">
+              <span class="agree-box" aria-hidden="true"></span>
+              <span class="agree-text">
+                <span class="agree-title">[필수] 개인정보 수집·이용 동의</span>
+                <span class="agree-sub">이름·이메일은 사연 선정과 소통 용도로만 사용되며,<br>영상에 공개되지 않아요.</span>
+              </span>
+            </label>
+            <label class="agree">
+              <input type="checkbox" id="consentPublish" name="consentPublish">
+              <span class="agree-box" aria-hidden="true"></span>
+              <span class="agree-text">
+                <span class="agree-title">[필수] 작성한 고민 내용의<br>유튜브·릴스 콘텐츠<br>공개·편집 활용 동의</span>
+                <span class="agree-sub">사연은 소개에 필요한 범위에서 편집될 수 있어요.</span>
+              </span>
+            </label>
+            <label class="agree">
+              <input type="checkbox" id="consentNotice" name="consentNotice">
+              <span class="agree-box" aria-hidden="true"></span>
+              <span class="agree-text">
+                <span class="agree-title">[필수] 개별 회신 없음·콘텐츠 공유 안내 확인</span>
+                <span class="agree-sub">모든 사연에 답변드리기 어려우며,<br>개별 회신 없이 콘텐츠로 공유된다는 점을 확인했어요.</span>
+              </span>
+            </label>
+          </div>
+          <p class="err" hidden></p>
+        </div>
+      </section>
+
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn" id="submitBtn">사연 신청서 제출하기</button>
+        <p class="form-foot">제출 후에는 화면에 완료 안내가 나타나요.</p>
+      </div>
+    </form>
+  </div>
+
+  <!-- ══════ 완료 화면 ══════ -->
+  <section id="doneView" class="done" hidden aria-live="polite">
+    <div class="done-mark" aria-hidden="true">🎙️</div>
+    <h2>사연 신청이 완료됐어요!</h2>
+    <p class="done-lead">소중한 사연을 들려주셔서 감사해요.<br>하나하나 정성껏 읽어보고,<br>답변 가능한 사연은 콘텐츠로 찾아뵐게요.</p>
+    <p class="done-strong">선정 시 유튜브·릴스 콘텐츠로 찾아뵐게요 ◡̈</p>
+    <div class="summary">
+      <h3>내가 남긴 사연</h3>
+      <dl id="doneSummary"></dl>
+    </div>
+    <p class="done-foot">사연은 유튜브 「러키영」과<br>인스타그램 릴스에 차츰 올라와요.<br>개별 회신은 드리지 않는 점<br>다시 한 번 참고해 주세요!</p>
+    <button type="button" class="done-again" id="doneAgainBtn">다른 사연 신청하기</button>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Apps Script 웹앱 주소 (배포 후 채워집니다) ── */
+  const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyVlGejHrAf8jt5RZTD1xLD9JR_EMhzZFJQ11QaYG6lcrIrucQQ10MoWwFMQwzIs3le/exec';
+
+  const form = document.getElementById('askForm');
+  const formView = document.getElementById('formView');
+  const doneView = document.getElementById('doneView');
+  const formAlert = document.getElementById('formAlert');
+  const submitBtn = document.getElementById('submitBtn');
+  const doneSummary = document.getElementById('doneSummary');
+  const doneAgainBtn = document.getElementById('doneAgainBtn');
+
+  const nicknameInput = document.getElementById('nickname');
+  const nickReq = document.getElementById('nickReq');
+  const nickOpt = document.getElementById('nickOpt');
+  const nickHint = document.getElementById('nickHint');
+  const industryCustomWrap = document.getElementById('industryCustomWrap');
+  const industryCustom = document.getElementById('industryCustom');
+  const revenueCustomWrap = document.getElementById('revenueCustomWrap');
+  const revenueCustom = document.getElementById('revenueCustom');
+
+  let submitting = false;
+  let lastPayload = null;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function checkedVal(name) {
+    const el = $('input[name="' + name + '"]:checked', form);
+    return el ? el.value : '';
+  }
+  function checkedVals(name) {
+    return $all('input[name="' + name + '"]:checked', form).map(function (el) { return el.value; });
+  }
+  function fieldOf(el) { return el && el.closest ? el.closest('.field') : null; }
+  function setError(fieldEl, msg) {
+    if (!fieldEl) return;
+    fieldEl.classList.add('invalid');
+    const err = $('.err', fieldEl);
+    if (err) { err.textContent = msg; err.hidden = false; }
+  }
+  function clearField(fieldEl) {
+    if (!fieldEl) return;
+    fieldEl.classList.remove('invalid');
+    const err = $('.err', fieldEl);
+    if (err) { err.textContent = ''; err.hidden = true; }
+  }
+  function clearAllErrors() {
+    $all('.field.invalid', form).forEach(clearField);
+    hideAlert();
+  }
+  function showAlert(msg) {
+    formAlert.textContent = msg;
+    formAlert.hidden = false;
+  }
+  function hideAlert() {
+    formAlert.hidden = true;
+    formAlert.textContent = '';
+  }
+
+  /* ── 공개 이름 방식에 따라 닉네임 안내 전환 ── */
+  function syncPublic() {
+    const isNick = checkedVal('publicType') !== 'shop';
+    nickReq.hidden = !isNick;
+    nickOpt.hidden = isNick;
+    if (isNick) {
+      nickHint.innerHTML = '영상에 이 닉네임으로 소개돼요.';
+      nicknameInput.placeholder = '예: 수성동 떡순이';
+    } else {
+      nickHint.innerHTML = '비워두면 공방 이름으로 소개돼요.<br>함께 소개할 닉네임이 있으면<br>적어 주세요.';
+      nicknameInput.placeholder = '예: 수성동 떡순이 (선택)';
+    }
+  }
+
+  /* ── 직접 입력 칸 토글 ── */
+  function syncIndustryCustom() {
+    const isCustom = checkedVal('industry') === '직접 입력';
+    industryCustomWrap.hidden = !isCustom;
+  }
+  function syncRevenueCustom() {
+    const isCustom = checkedVal('revenue') === '직접 입력';
+    revenueCustomWrap.hidden = !isCustom;
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'publicType') syncPublic();
+    if (e.target && e.target.name === 'industry') syncIndustryCustom();
+    if (e.target && e.target.name === 'revenue') syncRevenueCustom();
+    const f = fieldOf(e.target);
+    if (f) clearField(f);
+  });
+  form.addEventListener('input', function (e) {
+    const f = fieldOf(e.target);
+    if (f) clearField(f);
+  });
+
+  syncPublic();
+  syncIndustryCustom();
+  syncRevenueCustom();
+
+  /* ── 검증 ── */
+  function validate() {
+    const errors = [];
+    const name = $('#name').value.trim();
+    const email = $('#email').value.trim();
+    const shopName = $('#shopName').value.trim();
+    const publicType = checkedVal('publicType') || 'nickname';
+    const nickname = nicknameInput.value.trim();
+    const industry = checkedVal('industry');
+    const industryCustomVal = industryCustom.value.trim();
+    const stage = checkedVal('stage');
+    const revenue = checkedVal('revenue');
+    const revenueCustomVal = revenueCustom.value.trim();
+    const categories = checkedVals('categories');
+    const concern = $('#concern').value.trim();
+    const consentPrivacy = $('#consentPrivacy').checked;
+    const consentPublish = $('#consentPublish').checked;
+    const consentNotice = $('#consentNotice').checked;
+
+    if (!name) errors.push({ field: $('#f-name'), input: $('#name'), msg: '이름을 입력해 주세요.' });
+
+    if (publicType === 'nickname' && !nickname) {
+      errors.push({ field: $('#f-public'), input: nicknameInput, msg: '사연에 소개할 닉네임을 입력해 주세요.' });
+    }
+
+    if (!email) {
+      errors.push({ field: $('#f-email'), input: $('#email'), msg: '이메일을 입력해 주세요.' });
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.push({ field: $('#f-email'), input: $('#email'), msg: '이메일 형식을 확인해 주세요. 예: name@example.com' });
+    }
+
+    if (!shopName) {
+      errors.push({ field: $('#f-shopName'), input: $('#shopName'), msg: '공방 이름을 입력해 주세요. 창업 전이면 "창업 준비중"이라고 적어 주세요.' });
+    }
+
+    if (!industry) {
+      errors.push({ field: $('#f-industry'), input: null, msg: '업종을 선택해 주세요.' });
+    } else if (industry === '직접 입력' && !industryCustomVal) {
+      errors.push({ field: $('#f-industry'), input: industryCustom, msg: '업종을 직접 입력해 주세요.' });
+    }
+
+    if (!stage) {
+      errors.push({ field: $('#f-stage'), input: null, msg: '창업 여부와 연차를 선택해 주세요.' });
+    }
+
+    if (revenue === '직접 입력' && !revenueCustomVal) {
+      errors.push({ field: $('#f-revenue'), input: revenueCustom, msg: '목표 매출을 직접 입력해 주세요.' });
+    }
+
+    if (!categories.length) {
+      errors.push({ field: $('#f-categories'), input: null, msg: '고민 카테고리를 하나 이상 선택해 주세요.' });
+    }
+
+    if (!concern) {
+      errors.push({ field: $('#f-concern'), input: $('#concern'), msg: '고민 내용을 적어 주세요.' });
+    }
+
+    if (!consentPrivacy) errors.push({ field: $('#f-agree'), input: $('#consentPrivacy'), msg: '개인정보 수집·이용에 동의해 주세요.' });
+    if (!consentPublish) errors.push({ field: $('#f-agree'), input: $('#consentPublish'), msg: '고민 내용의 공개·편집 활용에 동의해 주세요.' });
+    if (!consentNotice) errors.push({ field: $('#f-agree'), input: $('#consentNotice'), msg: '개별 회신 없음·콘텐츠 공유 안내를 확인해 주세요.' });
+
+    return errors;
+  }
+
+  function buildPayload() {
+    const publicType = checkedVal('publicType') || 'nickname';
+    let industry = checkedVal('industry');
+    let industryCustomVal = industryCustom.value.trim();
+    if (industry !== '직접 입력') industryCustomVal = '';
+    let revenue = checkedVal('revenue');
+    let revenueCustomVal = revenueCustom.value.trim();
+    if (revenue !== '직접 입력') revenueCustomVal = '';
+
+    return {
+      name: $('#name').value.trim(),
+      publicType: publicType,
+      nickname: nicknameInput.value.trim(),
+      email: $('#email').value.trim(),
+      shopName: $('#shopName').value.trim(),
+      industry: industry,
+      industryCustom: industryCustomVal,
+      stage: checkedVal('stage'),
+      revenue: revenue,
+      revenueCustom: revenueCustomVal,
+      categories: checkedVals('categories'),
+      concern: $('#concern').value.trim(),
+      privateFields: checkedVals('privateFields'),
+      privateNote: $('#privateNote').value.trim(),
+      consentPrivacy: $('#consentPrivacy').checked,
+      consentPublish: $('#consentPublish').checked,
+      consentNotice: $('#consentNotice').checked,
+      submittedAt: new Date().toISOString(),
+      source: 'ask-form-web'
+    };
+  }
+
+  function fetchWithTimeout(url, options, ms) {
+    return new Promise(function (resolve, reject) {
+      let done = false;
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        try { if (ctrl) ctrl.abort(); } catch (e) {}
+        const err = new Error('timeout');
+        err.name = 'AbortError';
+        reject(err);
+      }, ms);
+      const opts = Object.assign({}, options);
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(function (res) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(res);
+      }, function (err) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+  }
+
+  function setSubmitting(on) {
+    submitting = on;
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? '제출 중이에요…' : '사연 신청서 제출하기';
+  }
+
+  function addRow(dl, label, value) {
+    if (!value) return;
+    const row = document.createElement('div');
+    row.className = 'row';
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    const dd = document.createElement('dd');
+    dd.textContent = value;
+    row.appendChild(dt);
+    row.appendChild(dd);
+    dl.appendChild(row);
+  }
+
+  function showDone(p) {
+    doneSummary.innerHTML = '';
+    let publicText = p.publicType === 'shop' ? '공방 이름 공개' : '익명(닉네임)';
+    if (p.nickname) publicText += ' · ' + p.nickname;
+    addRow(doneSummary, '공개 이름', publicText);
+    addRow(doneSummary, '공방 이름', p.shopName);
+    let industryText = p.industry;
+    if (p.industry === '직접 입력') industryText = p.industryCustom || '직접 입력';
+    addRow(doneSummary, '업종', industryText);
+    addRow(doneSummary, '창업 여부', p.stage);
+    let revenueText = p.revenue;
+    if (p.revenue === '직접 입력') revenueText = p.revenueCustom || '';
+    addRow(doneSummary, '목표 매출', revenueText);
+    addRow(doneSummary, '고민 카테고리', p.categories.join(', '));
+    if (p.privateFields.length || p.privateNote) {
+      addRow(doneSummary, '비공개 희망', [p.privateFields.join(', '), p.privateNote].filter(Boolean).join(' / '));
+    }
+
+    formView.hidden = true;
+    doneView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    clearAllErrors();
+
+    const errors = validate();
+    if (errors.length) {
+      // 같은 필드에 여러 오류가 있으면 첫 번째만 표시
+      const seen = [];
+      errors.forEach(function (er) {
+        if (seen.indexOf(er.field) !== -1) return;
+        seen.push(er.field);
+        setError(er.field, er.msg);
+      });
+      showAlert('아직 확인이 필요한 항목이 ' + seen.length + '개 있어요. 아래 표시된 곳을 확인해 주세요.');
+      const first = errors[0];
+      const target = first.input || first.field;
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      setTimeout(function () {
+        if (first.input && first.input.focus) { try { first.input.focus({ preventScroll: true }); } catch (err2) { first.input.focus(); } }
+      }, 350);
+      return;
+    }
+
+    if (!SUBMIT_ENDPOINT) {
+      showAlert('지금은 접수 연결이 준비 중이에요. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+
+    const payload = buildPayload();
+    lastPayload = payload;
+    setSubmitting(true);
+
+    fetchWithTimeout(SUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }, 30000).then(function (res) {
+      return res.text().then(function (txt) {
+        let data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        if (!res.ok || !data || data.ok !== true) {
+          let detail = '';
+          if (data && data.error) detail = data.error;
+          else detail = 'HTTP ' + res.status;
+          throw new Error('server:' + detail);
+        }
+        return data;
+      });
+    }).then(function (data) {
+      setSubmitting(false);
+      showDone(payload);
+    }).catch(function (err) {
+      setSubmitting(false);
+      let msg;
+      if (err && err.name === 'AbortError') {
+        msg = '응답이 늦어 접수 여부를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      } else if (err && err.message && err.message.indexOf('server:') === 0) {
+        msg = '접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
+      } else {
+        msg = '제출에 실패했어요. 아직 접수되지 않았으니 잠시 후 다시 시도해 주세요.';
+      }
+      showAlert(msg + ' (작성하신 내용은 그대로 남아 있어요.)');
+      if (formAlert.scrollIntoView) formAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  doneAgainBtn.addEventListener('click', function () {
+    form.reset();
+    clearAllErrors();
+    syncPublic();
+    syncIndustryCustom();
+    syncRevenueCustom();
+    doneView.hidden = true;
+    formView.hidden = false;
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>
