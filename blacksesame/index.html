@@ -464,6 +464,32 @@ select {
 }
 .qty-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
+/* 반되(0.5되) 소량 옵션 — 2027-01-01 추가 */
+.qty-half-wrap { margin-top: 8px; }
+.qty-card.qty-half { width: 100%; }
+.qty-half .qty-half-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-right: 28px; }
+.qty-half .qty-half-unit { font-size: 0.74em; font-weight: 700; color: var(--ink-sub); letter-spacing: 0; }
+.qty-half.disabled { opacity: 0.42; }
+.qty-half.disabled:active { transform: none; }
+.qty-half-note {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--ink-sub);
+  font-size: 14.5px;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.qty-half-note p { margin: 0; }
+.qty-half-note p + p { margin-top: 8px; }
+.qty-half-note strong { color: var(--accent); font-weight: 800; }
+
+/* 0되 (참기름 · 클래스만 구매) — 2027-01-01 추가 */
+.qty-card.qty-zero { width: 100%; margin-bottom: 8px; }
+.qty-zero .qty-zero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-right: 28px; }
+.qty-zero .qty-zero-tag { font-size: 14.5px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+
 /* Option cards (classes) */
 .opt-card {
   position: relative;
@@ -1043,6 +1069,9 @@ input[type="text"], input[type="tel"], input[type="email"], input[type="number"]
 .qty-card .qty-num { font-size: 20.5px; }
 .qty-card .qty-price { font-size: 18px; }
 .qty-card .qty-desc { font-size: 14px; line-height: 1.5; }
+.qty-half .qty-half-unit { font-size: 15px; }
+.qty-half-note { font-size: 15px; line-height: 1.68; }
+.qty-zero .qty-zero-tag { font-size: 15px; }
 .opt-card { padding: 16px 15px; }
 .opt-name { display: block; font-size: 17px; line-height: 1.4; }
 .opt-sub { display: block; font-size: 15px; line-height: 1.6; }
@@ -1452,6 +1481,14 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     </div>
     <p class="sec-note">택배비 5,000원(보냉포장)이<br>포함된 금액이에요.<br>추가 입금은 없어요.</p>
 
+    <button type="button" class="qty-card qty-zero" id="qtyZeroBtn" data-qty="0" aria-pressed="false">
+      <span class="qty-zero-top">
+        <span class="qty-num">0되</span>
+        <span class="qty-zero-tag">참기름 · 클래스만 구매</span>
+      </span>
+      <span class="qty-desc">흑임자 없이 참기름이나<br>온라인 클래스만 담을 때 선택해 주세요</span>
+    </button>
+
     <div class="qty-grid" id="qtyGrid" role="group" aria-label="흑임자 수량 선택">
       <button type="button" class="qty-card" data-qty="1">
         <span class="qty-num">1되</span>
@@ -1478,6 +1515,20 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         <span class="qty-price">306,500원</span>
         <span class="qty-desc">1인 최대 수량</span>
       </button>
+    </div>
+
+    <div class="qty-half-wrap" id="qtyHalfWrap">
+      <button type="button" class="qty-card qty-half" id="qtyHalfBtn" data-qty-half aria-pressed="false">
+        <span class="qty-half-top">
+          <span class="qty-num">반되 <span class="qty-half-unit">(0.5되)</span></span>
+          <span class="qty-price">37,000원</span>
+        </span>
+        <span class="qty-desc">흑임자 32,000원 + 택배비 5,000원<br>원물 500g · 가루 약 450g<br>1되에 +0.5되로 더하거나,<br>반되만 따로 담을 수 있어요</span>
+      </button>
+      <div class="qty-half-note">
+        <p>원래 방앗간에서는 소량이라 번거로워서<br>반되 주문은 받지 않으시는데요,<br>창업 예정이시거나 소량만 필요하신 분들,<br>먼저 드셔보고 싶으신 분들을 위해<br>사장님께 특별히 부탁드렸어요 ◡̈</p>
+        <p>소량 소분 작업이 들어가다 보니<br><strong>1되(택배비 포함 65,300원)</strong>가<br>조금 더 알뜰한 점 참고해 주세요!</p>
+      </div>
     </div>
 
     <div class="callout" style="margin-top:10px;">
@@ -2326,6 +2377,7 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
 
   const PRICE = {
     sesameUnit: 60300,
+    sesameHalf: 32000,   // 반되(0.5되) 소량 옵션 — 택배비 별도
     shipping: 5000,
     oilUnit: 12000,
     oilMin: 1,
@@ -2344,7 +2396,9 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   const CLIP_TEXT = '국민은행 816502-01-261108 박가영';
 
   const defaultState = {
-    qty: 0,
+    qty: null,
+    qtySet: false,
+    half: false,
     oilQty: 0,
     oilCustomOn: false,
     oilCustomQty: '',
@@ -2377,6 +2431,11 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
         if (obj && typeof obj === 'object') {
           const merged = Object.assign({}, defaultState, obj);
           merged.classes = Object.assign({ cz: false, las: false, four: false, las6: false }, obj.classes || {});
+          merged.half = !!merged.half;
+          // 2027-01-01 이전 드래프트는 qty 0 = '미선택'이었음 → 0되 옵션과 구분
+          if (merged.qty === 0 && !merged.qtySet) merged.qty = null;
+          merged.qtySet = (merged.qty !== null && merged.qty !== undefined);
+          if ((parseInt(merged.qty, 10) || 0) >= 5) merged.half = false;
           return merged;
         }
       }
@@ -2389,6 +2448,11 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
 
   function $(id) { return document.getElementById(id); }
   function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function qtyLabel(q) {
+    const n = Number(q || 0);
+    if (n === 0.5) return '반되(0.5되)';
+    return n + '되';
+  }
   function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
   function esc(s) {
     return String(s == null ? '' : s)
@@ -2417,11 +2481,15 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   }
 
   function calc() {
-    const qty = parseInt(state.qty, 10) || 0;
-    const sesameBase = PRICE.sesameUnit * qty;
-    const shipping = qty > 0 ? PRICE.shipping : 0;
-    const sesameAmount = sesameBase + shipping;
+    const hasQty = state.qty !== null && state.qty !== undefined && !isNaN(parseInt(state.qty, 10));
+    const whole = hasQty ? (parseInt(state.qty, 10) || 0) : 0;
+    const half = !!state.half && whole < 5;   // 5되가 최대라 반되 추가 불가
+    const qty = whole + (half ? 0.5 : 0);
+    const picked = hasQty || half;            // 0되 선택 또는 반되 선택
+    const sesameBase = PRICE.sesameUnit * whole + (half ? PRICE.sesameHalf : 0);
     const oilQty = effectiveOilQty();
+    const shipping = (qty > 0 || oilQty > 0) ? PRICE.shipping : 0;   // 참기름만 담아도 택배 1회 · 클래스만이면 0
+    const sesameAmount = sesameBase + shipping;
     const oilAmount = PRICE.oilUnit * oilQty;
     const classItems = [];
     CLASS_KEYS.forEach(function(k) {
@@ -2431,6 +2499,9 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     const total = sesameAmount + oilAmount + classAmount;
     return {
       qty: qty,
+      whole: whole,
+      half: half,
+      picked: picked,
       sesameBase: sesameBase,
       shipping: shipping,
       sesameAmount: sesameAmount,
@@ -2452,6 +2523,23 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       el.classList.toggle('selected', q === state.qty);
       el.setAttribute('aria-pressed', q === state.qty ? 'true' : 'false');
     });
+    const zeroBtn = $('qtyZeroBtn');
+    if (zeroBtn) {
+      const zeroSel = state.qty === 0;
+      zeroBtn.classList.toggle('selected', zeroSel);
+      zeroBtn.setAttribute('aria-pressed', zeroSel ? 'true' : 'false');
+    }
+    // half (반되) toggle
+    const halfBtn = $('qtyHalfBtn');
+    if (halfBtn) {
+      const wholeNow = parseInt(state.qty, 10) || 0;
+      const halfDisabled = wholeNow >= 5;
+      const halfSelected = !!state.half && !halfDisabled;
+      halfBtn.classList.toggle('selected', halfSelected);
+      halfBtn.classList.toggle('disabled', halfDisabled);
+      halfBtn.setAttribute('aria-pressed', halfSelected ? 'true' : 'false');
+      halfBtn.setAttribute('aria-disabled', halfDisabled ? 'true' : 'false');
+    }
     // oil chips
     document.querySelectorAll('#oilRow [data-oil]').forEach(function(el) {
       const n = parseInt(el.dataset.oil, 10);
@@ -2479,7 +2567,8 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
       el.setAttribute('aria-pressed', sel ? 'true' : 'false');
     });
     const jejuWarn = $('jejuWarn');
-    if (jejuWarn) jejuWarn.style.display = (isJeju() && state.qty === 1) ? 'block' : 'none';
+    const qtyNow = calc().qty;
+    if (jejuWarn) jejuWarn.style.display = (isJeju() && qtyNow > 0 && qtyNow < 2) ? 'block' : 'none';
     // wait choice
     document.querySelectorAll('#waitRow [data-wait]').forEach(function(el) {
       const sel = el.dataset.wait === state.waitChoice;
@@ -2495,10 +2584,11 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
 
   function summarySubText(b) {
     const parts = [];
-    if (b.qty > 0) parts.push('흑임자 ' + b.qty + '되');
+    if (b.qty > 0) parts.push('흑임자 ' + qtyLabel(b.qty));
+    else if (b.picked) parts.push('흑임자 0되');
     if (b.oilQty > 0) parts.push('참기름 ' + b.oilQty + '병');
     if (b.classItems.length) parts.push('클래스 ' + b.classItems.length + '개');
-    if (!parts.length) parts.push('수량을 선택해 주세요');
+    if (!parts.length) parts.push('옵션을 선택해 주세요');
     if (isJeju()) parts.push('제주도');
     return parts.join(' · ');
   }
@@ -2522,9 +2612,10 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     if (amountPreview) {
       if (b.total > 0) {
         const lines = [];
-        if (b.qty > 0) lines.push('흑임자 ' + b.qty + '되 ' + won(b.sesameAmount));
+        if (b.qty > 0) lines.push('흑임자 ' + qtyLabel(b.qty) + ' ' + won(b.sesameAmount));
         if (b.oilQty > 0) lines.push('참기름 ' + b.oilQty + '병 ' + won(b.oilAmount));
         b.classItems.forEach(function(c) { lines.push(c.shortName + ' ' + won(c.price)); });
+        if (b.qty === 0 && b.shipping > 0) lines.push('택배비 ' + won(b.shipping));
         amountPreview.innerHTML = '지금 선택하신 입금 금액은 <strong style="color:var(--accent);font-size:14px;">' + esc(won(b.total)) + '</strong>예요.<br><span style="color:var(--ink-muted);">(' + esc(lines.join(' + ')) + ')</span>';
       } else {
         amountPreview.textContent = '위에서 수량을 선택하면 입금 금액이 표시돼요.';
@@ -2535,9 +2626,13 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   function receiptRowsHtml(b) {
     const rows = [];
     if (b.qty > 0) {
-      rows.push('<tr><td>흑임자 ' + b.qty + '되<br><span style="font-size:11.5px;color:var(--ink-muted);">원물 ' + won(PRICE.sesameUnit) + ' × ' + b.qty + ' + 택배비 ' + won(PRICE.shipping) + '</span></td><td>' + esc(won(b.sesameAmount)) + '</td></tr>');
+      const f = [];
+      if (b.whole > 0) f.push('원물 ' + won(PRICE.sesameUnit) + ' × ' + b.whole);
+      if (b.half) f.push('반되 ' + won(PRICE.sesameHalf));
+      f.push('택배비 ' + won(PRICE.shipping));
+      rows.push('<tr><td>흑임자 ' + qtyLabel(b.qty) + '<br><span style="font-size:11.5px;color:var(--ink-muted);">' + f.join(' + ') + '</span></td><td>' + esc(won(b.sesameAmount)) + '</td></tr>');
     } else {
-      rows.push('<tr><td>흑임자 수량</td><td>미선택</td></tr>');
+      rows.push('<tr><td>흑임자</td><td>' + (b.picked ? '0되 · 참기름·클래스만' : '미선택') + '</td></tr>');
     }
     if (b.oilQty > 0) {
       rows.push('<tr><td>참기름 [350ml] ' + b.oilQty + '병<br><span style="font-size:11.5px;color:var(--ink-muted);">1병 ' + won(PRICE.oilUnit) + ' × ' + b.oilQty + '</span></td><td>' + esc(won(b.oilAmount)) + '</td></tr>');
@@ -2545,6 +2640,9 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     b.classItems.forEach(function(c) {
       rows.push('<tr><td>' + esc(c.name) + '</td><td>' + esc(won(c.price)) + '</td></tr>');
     });
+    if (b.qty === 0 && b.shipping > 0) {
+      rows.push('<tr><td>택배비<br><span style="font-size:11.5px;color:var(--ink-muted);">참기름 주문 시 1건당</span></td><td>' + esc(won(b.shipping)) + '</td></tr>');
+    }
     if (!b.oilQty && !b.classItems.length) {
       rows.push('<tr><td>참기름 · 온라인 클래스</td><td>선택 없음</td></tr>');
     }
@@ -2568,9 +2666,13 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     lines.push('');
     lines.push('■ 주문 상품');
     if (b.qty > 0) {
-      lines.push('· 흑임자 ' + b.qty + '되 — ' + won(b.sesameAmount) + ' (원물 ' + won(PRICE.sesameUnit) + ' × ' + b.qty + ' + 택배비 ' + won(PRICE.shipping) + ')');
+      const f = [];
+      if (b.whole > 0) f.push('원물 ' + won(PRICE.sesameUnit) + ' × ' + b.whole);
+      if (b.half) f.push('반되 ' + won(PRICE.sesameHalf));
+      f.push('택배비 ' + won(PRICE.shipping));
+      lines.push('· 흑임자 ' + qtyLabel(b.qty) + ' — ' + won(b.sesameAmount) + ' (' + f.join(' + ') + ')');
     } else {
-      lines.push('· 흑임자 수량: 미선택');
+      lines.push('· 흑임자: 0되 (참기름 · 클래스만 구매)');
     }
     if (b.oilQty > 0) lines.push('· 참기름 [350ml] ' + b.oilQty + '병 — ' + won(b.oilAmount));
     if (b.classItems.length) {
@@ -2579,9 +2681,10 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     } else {
       lines.push('· 온라인 클래스: 신청 없음');
     }
+    if (b.qty === 0 && b.shipping > 0) lines.push('· 택배비: ' + won(b.shipping));
     lines.push('');
     lines.push('■ 입금 금액: ' + won(b.total));
-    lines.push('(택배비 5,000원 보냉포장 포함 · 추가 입금 없음)');
+    lines.push(b.shipping > 0 ? '(택배비 5,000원 보냉포장 포함 · 추가 입금 없음)' : '(온라인 클래스만 신청 — 택배비 없음 · 추가 입금 없음)');
     lines.push('입금 계좌: 국민은행 816502-01-261108 박가영');
     lines.push('· 입금 확인: 네, 완료했어요');
     lines.push('');
@@ -2621,11 +2724,11 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
   function collectErrors() {
     const errs = [];
     const b = calc();
-    if (!state.qty || state.qty < 1 || state.qty > 5) {
-      errs.push({ msg: '흑임자 수량을 선택해 주세요 (1~5되)', mark: 'qty' });
+    if (!(b.qty > 0) && !(b.oilQty > 0) && !b.classItems.length) {
+      errs.push({ msg: '흑임자·참기름·온라인 클래스 중 1개 이상 선택해 주세요', mark: 'qty' });
     }
-    if (isJeju() && state.qty === 1) {
-      errs.push({ msg: '제주도는 2되 이상부터 주문할 수 있어요 (현재 1되)', mark: 'qty', focus: 'secQty' });
+    if (isJeju() && b.qty > 0 && b.qty < 2) {
+      errs.push({ msg: '제주도는 2되 이상부터 주문할 수 있어요 (현재 ' + qtyLabel(b.qty) + ')', mark: 'qty', focus: 'secQty' });
     }
     if (state.oilCustomOn) {
       const n = parseInt(digits(state.oilCustomQty), 10);
@@ -2795,7 +2898,26 @@ details.info-soft-card .photo-card figcaption { font-size: 14px; }
     }
     const qtyBtn = e.target.closest('[data-qty]');
     if (qtyBtn) {
-      state.qty = parseInt(qtyBtn.dataset.qty, 10);
+      const q = parseInt(qtyBtn.dataset.qty, 10);
+      state.qty = q;
+      state.qtySet = true;
+      if (state.half && q >= 5) {
+        state.half = false;
+        showToast('5되가 최대라 반되 선택이 해제됐어요');
+      }
+      saveDraft();
+      if (orderErrorOpen) clearOrderErrors();
+      render();
+      return;
+    }
+    const halfBtnEl = e.target.closest('[data-qty-half]');
+    if (halfBtnEl) {
+      const wholeNow = parseInt(state.qty, 10) || 0;
+      if (wholeNow >= 5) {
+        showToast('5되가 최대라 반되를 더 담을 수 없어요');
+        return;
+      }
+      state.half = !state.half;
       saveDraft();
       if (orderErrorOpen) clearOrderErrors();
       render();
